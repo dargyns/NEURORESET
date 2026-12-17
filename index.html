@@ -1,4 +1,4 @@
-<script></script><!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,12 +11,13 @@ html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:radial-grad
 button,input{font:inherit;max-width:100%}
 button{cursor:pointer;touch-action:manipulation}
 .wrap{width:min(960px,calc(100% - 32px));margin:0 auto}
-.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20;background:rgba(6,8,13,.88);backdrop-filter:blur(16px)}
-.logo{font-weight:900;font-size:16px;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(6,8,13,.88);backdrop-filter:blur(16px)}
+.top-inner{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}
+.logo{font-weight:900;font-size:16px;letter-spacing:.08em;white-space:nowrap}
 .logo span{color:var(--accent)}
-.top-right{display:flex;align-items:center;gap:10px}
-.lang-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f8fafc;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em}
-.badge{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:var(--accent);padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em}
+.top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f8fafc;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.badge{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:var(--accent);padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
 .screen{display:none;padding:44px 0 72px;animation:fade .3s ease}
 .screen.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -35,10 +36,10 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .quiz-box{max-width:620px;margin:10px auto 0}
 .q-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:10px}
 .bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:26px}
-.bar>i{display:block;height:100%;width:14%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:.3s width}
+.bar>i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:.3s width}
 .q-title{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:0 0 20px}
 .opts{display:grid;gap:12px}
-.opt{width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px 18px;color:#f8fafc;font-size:15px;font-weight:600;transition:.18s;display:flex;justify-content:space-between;align-items:center}
+.opt{width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px 18px;color:#f8fafc;font-size:15px;font-weight:600;transition:.18s;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .opt:hover{border-color:var(--accent);background:rgba(52,211,153,.09);transform:translateX(3px)}
 .calc-box{max-width:520px;margin:40px auto 0;text-align:center}
 .spinner{width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--accent);margin:0 auto 20px;animation:spin .9s linear infinite}
@@ -49,7 +50,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .score-pill{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.4);color:var(--danger);font-size:12px;font-weight:800;margin-bottom:10px}
 .big-score{font-size:54px;font-weight:900;line-height:1;letter-spacing:-.03em;margin:6px 0 12px}
 .chart{display:flex;align-items:flex-end;gap:12px;height:130px;padding-top:20px;margin-top:14px}
-.col{flex:1;background:rgba(255,255,255,.07);border-radius:10px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.col{flex:1;height:100%;background:rgba(255,255,255,.07);border-radius:10px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .col>i{display:block;width:100%;background:linear-gradient(180deg,var(--accent),rgba(52,211,153,.25));border-radius:10px}
 .col span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;font-weight:800;color:#fff}
 .paywall{margin-top:24px;border:1px solid rgba(52,211,153,.4);background:linear-gradient(145deg,rgba(52,211,153,.11),rgba(16,20,30,.92))}
@@ -64,7 +65,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px}
 .day-btn{padding:12px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f8fafc;font-size:12px;font-weight:700;text-align:center}
 .day-btn.done{background:var(--accent);color:#031c12;border-color:var(--accent)}
-.proto-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.proto-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .proto-item:last-child{border:0}
 .proto-item input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
 .modal{position:fixed;inset:0;background:rgba(4,6,10,.86);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
@@ -77,152 +78,131 @@ input.field{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255
 </head>
 <body>
 <header class="top">
-  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+  <div class="wrap top-inner">
     <div class="logo">NEURO<span>RESET</span></div>
     <div class="top-right">
-      <button class="lang-btn" id="langToggle">RU / EN</button>
+      <button class="lang-btn" id="langToggle" type="button">RU / EN</button>
       <div class="badge" id="statusBadge">DIAGNOSTIC</div>
     </div>
   </div>
 </header>
-
 <main class="wrap">
-  <!-- SCREEN 1: LANDING -->
-  <section class="screen active" id="sLanding">
+  <div class="screen active" id="sLanding">
     <div class="hero">
-      <div class="eyebrow" data-i18n="eyebrow">28-DAY DOPAMINE & FOCUS PROTOCOL</div>
+      <div class="eyebrow" data-i18n="eyebrow">28-DAY DOPAMINE &amp; FOCUS PROTOCOL</div>
       <h1 data-i18n="heroTitle">Why You Can’t Focus Anymore — <em>And How to Reset Your Brain in 28 Days</em></h1>
       <p class="sub" data-i18n="heroSub">Take the 60-second neuro-focus diagnostic to uncover what is hijacking your attention and unlock your custom 28-day dopamine reset protocol.</p>
-      <button class="btn emerald" id="startQuiz" data-i18n="startBtn">Start 60-Second Diagnostic →</button>
+      <button class="btn emerald" id="startQuiz" type="button" data-i18n="startBtn">Start 60-Second Diagnostic →</button>
       <div class="proof">
         <span data-i18n="p1">✓ Science-backed protocol</span>
-        <span data-i18n="p2">✓ Built for Deep Work & Discipline</span>
+        <span data-i18n="p2">✓ Built for Deep Work &amp; Discipline</span>
         <span data-i18n="p3">✓ Instant web access</span>
       </div>
     </div>
-  </section>
-
-  <!-- SCREEN 2: QUIZ -->
-  <section class="screen" id="sQuiz">
+  </div>
+  <div class="screen" id="sQuiz">
     <div class="card quiz-box">
-      <div class="q-top">
-        <span id="qStep">Question 1 of 7</span>
-        <span id="qPct">14%</span>
-      </div>
+      <div class="q-top"><span id="qStep">Question 1 of 5</span><span id="qPct">20%</span></div>
       <div class="bar"><i id="qBar"></i></div>
       <h2 class="q-title" id="qTitle"></h2>
       <div class="opts" id="qOpts"></div>
     </div>
-  </section>
-
-  <!-- SCREEN 3: CALCULATING -->
-  <section class="screen" id="sCalc">
+  </div>
+  <div class="screen" id="sCalc">
     <div class="card calc-box">
       <div class="spinner"></div>
       <h2 data-i18n="calcTitle">Analyzing your dopamine baseline...</h2>
-Building your personalized 28-day rewiring schedule
-• Measuring attention fragmentation...
-• Identifying daily dopamine triggers...
-• Generating 28-day Deep Work protocol...
-
-HIGH DOPAMINE OVERLOAD
-78%
-28-DAY FOCUS RECOVERY PROJECTION
-
-W1
-W2
-W3
-W4
-
-
-YOUR CUSTOM PROTOCOL IS READY
-Unlock Your Full 28-Day NeuroReset Workspace
-Get instant lifetime access to your daily dopamine detox checklist, interactive 28-day tracker, and built-in Deep Work Focus Timer.
-Day 1–7: Morning Phone Lock & Dopamine Baseline Reset (45 min Deep Work blocks)
-Day 8–14: Elimination of Short-Form Triggers & Attention Rewiring
-Day 15–28: 4-Hour Daily Deep Work Sprint & High-Focus Habit Loop
-
-
-🔒 Full 28-Day Protocol + Deep Work Timer Locked
-
-$24.99 $59.00
-One-time payment · Instant lifetime access · 14-day guarantee
-
-
-Unlock Full Access — $24.99 →
-Already have an access code?
-
-
-DEEP WORK FOCUS ENGINE
-45:00
-
-Start Session
-Reset
-45 / 90 min
-
-
-
-TODAY'S DOPAMINE DETOX RULES
-
-
-28-DAY NEURORESET TRACKER
-0 / 28 days completed
-
-
-
-
-NEURORESET by Darsim Labs · Science-Based Focus & Dopamine Reset System
-Activate PRO Workspace
-Enter your access code (test code: DARSIM27)
-Activate
-✕
-
-
+      <p class="sub" data-i18n="calcSub" style="margin-bottom:0">Building your personalized 28-day rewiring schedule</p>
+      <div class="steps-list">
+        <div id="st1" data-i18n="st1">• Measuring attention fragmentation...</div>
+        <div id="st2" data-i18n="st2">• Identifying daily dopamine triggers...</div>
+        <div id="st3" data-i18n="st3">• Generating 28-day Deep Work protocol...</div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" id="sResult">
+    <div class="grid2">
+      <div class="card">
+        <div class="score-pill" id="overloadBadge">HIGH DOPAMINE OVERLOAD</div>
+        <div class="big-score" id="overloadScore">78%</div>
+        <p style="color:var(--muted);margin:0" id="overloadDesc"></p>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)" data-i18n="projTitle">28-DAY FOCUS RECOVERY PROJECTION</div>
+        <div class="chart">
+          <div class="col"><i style="height:28%"></i><span>W1</span></div>
+          <div class="col"><i style="height:52%"></i><span>W2</span></div>
+          <div class="col"><i style="height:76%"></i><span>W3</span></div>
+          <div class="col"><i style="height:96%"></i><span>W4</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card paywall">
+      <div class="eyebrow" style="margin-bottom:12px" data-i18n="pwEyebrow">YOUR CUSTOM PROTOCOL IS READY</div>
+      <h2 style="margin:0 0 8px;font-size:28px" data-i18n="pwTitle">Unlock Your Full 28-Day NeuroReset Workspace</h2>
+      <p style="color:var(--muted);margin:0" data-i18n="pwSub">Get instant lifetime access to your daily dopamine detox checklist, interactive 28-day tracker, and built-in Deep Work Focus Timer.</p>
+      <div class="blur-preview">
+        <div class="blur-items">
+          <div class="blur-item">Day 1–7: Morning Phone Lock &amp; Dopamine Baseline Reset (45 min Deep Work blocks)</div>
+          <div class="blur-item">Day 8–14: Elimination of Short-Form Triggers &amp; Attention Rewiring</div>
+          <div class="blur-item">Day 15–28: 4-Hour Daily Deep Work Sprint &amp; High-Focus Habit Loop</div>
+        </div>
+        <div class="lock-badge" data-i18n="lockTxt">🔒 Full 28-Day Protocol + Deep Work Timer Locked</div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-tag">$24.99 <s>$59.00</s></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px" data-i18n="priceNote">One-time payment · Instant lifetime access · 14-day guarantee</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
+          <button class="btn emerald" id="buyBtn" type="button" data-i18n="buyBtn">Unlock Full Access — $24.99 →</button>
+          <button class="btn secondary" id="openCodeModal" type="button" data-i18n="codeBtn">Already have an access code?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="screen" id="sApp">
+    <div class="grid2">
+      <div class="card">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)" data-i18n="timerEyebrow">DEEP WORK FOCUS ENGINE</div>
+        <div class="timer-display" id="timerDisplay">45:00</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn emerald" id="timerStart" type="button" data-i18n="tStart">Start Session</button>
+          <button class="btn secondary" id="timerReset" type="button" data-i18n="tReset">Reset</button>
+          <button class="btn secondary" id="timerMode" type="button">45 / 90 min</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin-bottom:10px" data-i18n="dailyEyebrow">TODAY'S DOPAMINE DETOX RULES</div>
+        <div id="dailyRules"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)" data-i18n="trackEyebrow">28-DAY NEURORESET TRACKER</div>
+        <div style="font-size:13px;color:var(--muted)" id="progressText">0 / 28 days completed</div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+  </div>
+</main>
+<footer class="footer"><div class="wrap">NEURORESET by Darsim Labs · Science-Based Focus &amp; Dopamine Reset System</div></footer>
+<div class="modal" id="codeModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong data-i18n="mTitle">Activate PRO Workspace</strong>
+      <button id="closeModal" type="button" style="background:none;border:0;color:#fff;font-size:22px">✕</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin:8px 0 0" data-i18n="mSub">Enter your access code (test code: DARSIM27)</p>
+    <input class="field" id="codeInput" placeholder="DARSIM27">
+    <button class="btn emerald" id="activateCode" type="button" style="width:100%" data-i18n="mBtn">Activate</button>
+  </div>
+</div>
+<script>
 const $=s=>document.querySelector(s);
 let lang='en',qIdx=0,answers=[],score=78,timerSec=2700,timerInt=null,is90=false;
 const i18n={
-en:{
-eyebrow:'28-DAY DOPAMINE & FOCUS PROTOCOL',
-heroTitle:'Why You Can’t Focus Anymore — And How to Reset Your Brain in 28 Days',
-heroSub:'Take the 60-second neuro-focus diagnostic to uncover what is hijacking your attention and unlock your custom 28-day dopamine reset protocol.',
-startBtn:'Start 60-Second Diagnostic →',
-p1:'✓ Science-backed protocol',p2:'✓ Built for Deep Work & Discipline',p3:'✓ Instant web access',
-calcTitle:'Analyzing your dopamine baseline...',calcSub:'Building your personalized 28-day rewiring schedule',
-st1:'• Measuring attention fragmentation...',st2:'• Identifying daily dopamine triggers...',st3:'• Generating 28-day Deep Work protocol...',
-projTitle:'28-DAY FOCUS RECOVERY PROJECTION',
-pwEyebrow:'YOUR CUSTOM PROTOCOL IS READY',
-pwTitle:'Unlock Your Full 28-Day NeuroReset Workspace',
-pwSub:'Get instant lifetime access to your daily dopamine detox checklist, interactive 28-day tracker, and built-in Deep Work Focus Timer.',
-lockTxt:'🔒 Full 28-Day Protocol + Deep Work Timer Locked',
-priceNote:'One-time payment · Instant lifetime access · 14-day guarantee',
-buyBtn:'Unlock Full Access — $24.99 →',
-codeBtn:'Already have an access code?',
-timerEyebrow:'DEEP WORK FOCUS ENGINE',tStart:'Start Session',tReset:'Reset',
-dailyEyebrow:"TODAY'S DOPAMINE DETOX RULES",trackEyebrow:'28-DAY NEURORESET TRACKER',
-mTitle:'Activate PRO Workspace',mSub:'Enter your access code (test code: DARSIM27)',mBtn:'Activate',
-rules:['No phone or feeds for the first 45 minutes after waking up','Complete at least one 45-minute zero-distraction Deep Work block','Zero short-form scrolling (Reels/TikTok) before finishing main tasks','Dim screens 60 minutes before sleep to restore baseline dopamine']
-},
-ru:{
-eyebrow:'28-ДНЕВНЫЙ ПРОТОКОЛ ФОКУСА И ДОФАМИН-ДЕТОКСА',
-heroTitle:'Почему ты больше не можешь сфокусироваться — и как перезагрузить мозг за 28 дней',
-heroSub:'Пройди 60-секундную нейро-диагностику, узнай, что крадёт твоё внимание, и получи персональный 28-дневный протокол восстановления фокуса.',
-startBtn:'Начать диагностику (60 сек) →',
-p1:'✓ Научно обоснованный протокол',p2:'✓ Для глубокой работы и дисциплины',p3:'✓ Мгновенный доступ в браузере',
-calcTitle:'Анализируем твой базовый уровень дофамина...',calcSub:'Собираем персональный план восстановления на 28 дней',
-st1:'• Оцениваем фрагментацию внимания...',st2:'• Выявляем ежедневные триггеры перегрузки...',st3:'• Формируем 28-дневный протокол Deep Work...',
-projTitle:'ПРОГНОЗ ВОССТАНОВЛЕНИЯ ФОКУСА ЗА 28 ДНЕЙ',
-pwEyebrow:'ТВОЙ ПЕРСОНАЛЬНЫЙ ПРОТОКОЛ ГОТОВ',
-pwTitle:'Открой полный кабинет NeuroReset на 28 дней',
-pwSub:'Мгновенный доступ навсегда к ежедневному чек-листу дофамин-детокса, интерактивному трекеру на 28 дней и таймеру глубокой работы.',
-lockTxt:'🔒 Полный протокол на 28 дней + таймер фокуса закрыты',
-priceNote:'Разовый платёж · Доступ навсегда · Гарантия возврата 14 дней',
-buyBtn:'Открыть полный доступ — $24.99 →',
-codeBtn:'Уже есть код доступа?',
-timerEyebrow:'ДВИЖОК ГЛУБОКОЙ РАБОТЫ (DEEP WORK)',tStart:'Запустить сессию',tReset:'Сброс',
-dailyEyebrow:'ПРАВИЛА ДОФАМИН-ДЕТОКСА НА СЕГОДНЯ',trackEyebrow:'ТРЕКЕР ПЕРЕЗАГРУЗКИ НА 28 ДНЕЙ',
-mTitle:'Активация PRO-кабинета',mSub:'Введи код доступа (тестовый код: DARSIM27)',mBtn:'Активировать',
-rules:['Никакого телефона и соцсетей первые 45 минут после пробуждения','Минимум один блок глубокой работы (45 минут) без единого отвлечения','Никаких коротких видео (Reels/TikTok) до выполнения главной задачи дня','Убрать яркие экраны за 60 минут до сна для восстановления дофамина']
-}
+en:{eyebrow:'28-DAY DOPAMINE & FOCUS PROTOCOL',heroTitle:'Why You Can’t Focus Anymore — <em>And How to Reset Your Brain in 28 Days</em>',heroSub:'Take the 60-second neuro-focus diagnostic to uncover what is hijacking your attention and unlock your custom 28-day dopamine reset protocol.',startBtn:'Start 60-Second Diagnostic →',p1:'✓ Science-backed protocol',p2:'✓ Built for Deep Work & Discipline',p3:'✓ Instant web access',calcTitle:'Analyzing your dopamine baseline...',calcSub:'Building your personalized 28-day rewiring schedule',st1:'• Measuring attention fragmentation...',st2:'• Identifying daily dopamine triggers...',st3:'• Generating 28-day Deep Work protocol...',projTitle:'28-DAY FOCUS RECOVERY PROJECTION',pwEyebrow:'YOUR CUSTOM PROTOCOL IS READY',pwTitle:'Unlock Your Full 28-Day NeuroReset Workspace',pwSub:'Get instant lifetime access to your daily dopamine detox checklist, interactive 28-day tracker, and built-in Deep Work Focus Timer.',lockTxt:'🔒 Full 28-Day Protocol + Deep Work Timer Locked',priceNote:'One-time payment · Instant lifetime access · 14-day guarantee',buyBtn:'Unlock Full Access — $24.99 →',codeBtn:'Already have an access code?',timerEyebrow:'DEEP WORK FOCUS ENGINE',tStart:'Start Session',tReset:'Reset',dailyEyebrow:"TODAY'S DOPAMINE DETOX RULES",trackEyebrow:'28-DAY NEURORESET TRACKER',mTitle:'Activate PRO Workspace',mSub:'Enter your access code (test code: DARSIM27)',mBtn:'Activate',rules:['No phone or feeds for the first 45 minutes after waking up','Complete at least one 45-minute zero-distraction Deep Work block','Zero short-form scrolling (Reels/TikTok) before finishing main tasks','Dim screens 60 minutes before sleep to restore baseline dopamine']},ru:{eyebrow:'28-ДНЕВНЫЙ ПРОТОКОЛ ФОКУСА И ДОФАМИН-ДЕТОКСА',heroTitle:'Почему ты больше не можешь сфокусироваться — <em>и как перезагрузить мозг за 28 дней</em>',heroSub:'Пройди 60-секундную нейро-диагностику, узнай, что крадёт твоё внимание, и получи персональный 28-дневный протокол восстановления фокуса.',startBtn:'Начать диагностику (60 сек) →',p1:'✓ Научно обоснованный протокол',p2:'✓ Для глубокой работы и дисциплины',p3:'✓ Мгновенный доступ в браузере',calcTitle:'Анализируем твой базовый уровень дофамина...',calcSub:'Собираем персональный план восстановления на 28 дней',st1:'• Оцениваем фрагментацию внимания...',st2:'• Выявляем ежедневные триггеры перегрузки...',st3:'• Формируем 28-дневный протокол Deep Work...',projTitle:'ПРОГНОЗ ВОССТАНОВЛЕНИЯ ФОКУСА ЗА 28 ДНЕЙ',pwEyebrow:'ТВОЙ ПЕРСОНАЛЬНЫЙ ПРОТОКОЛ ГОТОВ',pwTitle:'Открой полный кабинет NeuroReset на 28 дней',pwSub:'Мгновенный доступ навсегда к ежедневному чек-листу дофамин-детокса, интерактивному трекеру на 28 дней и таймеру глубокой работы.',lockTxt:'🔒 Полный протокол на 28 дней + таймер фокуса закрыты',priceNote:'Разовый платёж · Доступ навсегда · Гарантия возврата 14 дней',buyBtn:'Открыть полный доступ — $24.99 →',codeBtn:'Уже есть код доступа?',timerEyebrow:'ДВИЖОК ГЛУБОКОЙ РАБОТЫ (DEEP WORK)',tStart:'Запустить сессию',tReset:'Сброс',dailyEyebrow:'ПРАВИЛА ДОФАМИН-ДЕТОКСА НА СЕГОДНЯ',trackEyebrow:'ТРЕКЕР ПЕРЕЗАГРУЗКИ НА 28 ДНЕЙ',mTitle:'Активация PRO-кабинета',mSub:'Введи код доступа (тестовый код: DARSIM27)',mBtn:'Активировать',rules:['Никакого телефона и соцсетей первые 45 минут после пробуждения','Минимум один блок глубокой работы (45 минут) без единого отвлечения','Никаких коротких видео (Reels/TikTok) до выполнения главной задачи дня','Убрать яркие экраны за 60 минут до сна для восстановления дофамина']}
 };
 const questions=[
 {en:'What happens most often when you sit down to work?',ru:'Что чаще всего происходит, когда ты садишься за работу?',opts:[['I open social media within 2 minutes','Открываю соцсети через 2 минуты',25],['I jump between 10 tabs and finish nothing','Прыгаю между 10 вкладками и ничего не заканчиваю',22],['I procrastinate until the last possible hour','Откладываю задачу до самого последнего часа',20],['I stay focused easily','Легко держу фокус',8]]},
@@ -231,74 +211,24 @@ const questions=[
 {en:'How does your brain feel in the middle of your workday?',ru:'Как ощущается голова в середине рабочего дня?',opts:[['Brain fog & zero motivation','Туман в голове и ноль мотивации',22],['Wired, anxious, but distracted','Напряжение и тревога, но мысли скачут',18],['Heavy fatigue','Сильная усталость',15],['Clear and steady','Ясная голова и ровная энергия',5]]},
 {en:'What is your #1 goal for the next 28 days?',ru:'Какая твоя главная цель на ближайшие 28 дней?',opts:[['Build a profitable project without distractions','Запустить прибыльный проект без отвлечений',10],['Eliminate phone addiction & brain fog','Убрать зависимость от телефона и туман в голове',10],['Master 4 hours of Deep Work daily','Выйти на 4 часа глубокой работы ежедневно',10],['Fix sleep & iron discipline','Выстроить режим сна и железную дисциплину',10]]}
 ];
-function applyLang(){
-document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;if(i18n[lang][k])el.innerHTML=i18n[lang][k]});
-if($('#sQuiz').classList.contains('active'))renderQ();
-if($('#sResult').classList.contains('active'))renderResult();
-renderApp();
-}
+function applyLang(){document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;if(i18n[lang][k])el.innerHTML=i18n[lang][k]});if($('#sQuiz').classList.contains('active'))renderQ();if($('#sResult').classList.contains('active'))renderResult();renderApp()}
 $('#langToggle').onclick=()=>{lang=lang==='en'?'ru':'en';applyLang()};
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
 $('#startQuiz').onclick=()=>{qIdx=0;answers=[];showScreen('#sQuiz');renderQ()};
-function renderQ(){
-let q=questions[qIdx],pct=Math.round(((qIdx+1)/questions.length)*100);
-$('#qStep').textContent=lang==='en'?Question ${qIdx+1} of ${questions.length}:Вопрос ${qIdx+1} из ${questions.length};
-$('#qPct').textContent=pct+'%';
-$('#qBar').style.width=pct+'%';
-$('#qTitle').textContent=q[lang];
-let box=$('#qOpts');box.innerHTML='';
-q.opts.forEach(o=>{
-let b=document.createElement('button');b.className='opt';
-b.innerHTML=<span>${lang==='en'?o[0]:o[1]}</span><span>→</span>;
-b.onclick=()=>{answers.push(o[2]);if(qIdx<questions.length-1){qIdx++;renderQ()}else runCalc()};
-box.appendChild(b);
-});
-}
-function runCalc(){
-showScreen('#sCalc');
-score=Math.min(96,Math.max(48,answers.reduce((a,b)=>a+b,0)));
-setTimeout(()=>$('#st1').classList.add('done'),500);
-setTimeout(()=>$('#st2').classList.add('done'),1200);
-setTimeout(()=>$('#st3').classList.add('done'),1900);
-setTimeout(()=>{renderResult();showScreen('#sResult')},2600);
-}
-function renderResult(){
-$('#overloadScore').textContent=score+'%';
-$('#overloadBadge').textContent=lang==='en'?'HIGH DOPAMINE OVERLOAD':'ВЫСОКАЯ ДОФАМИНОВАЯ ПЕРЕГРУЗКА';
-$('#overloadDesc').textContent=lang==='en'
-?'Your reward system is overstimulated by rapid context-switching. Without a structured reset, deep focus drops by up to 60%.'
-:'Твоя система вознаграждения перегружена быстрым переключением внимания. Без системной перезагрузки способность к глубокой работе падает на 60%.';
-}
+function renderQ(){let q=questions[qIdx],pct=Math.round(((qIdx+1)/questions.length)*100);$('#qStep').textContent=lang==='en'?'Question '+(qIdx+1)+' of '+questions.length:'Вопрос '+(qIdx+1)+' из '+questions.length;$('#qPct').textContent=pct+'%';$('#qBar').style.width=pct+'%';$('#qTitle').textContent=q[lang];let box=$('#qOpts');box.innerHTML='';q.opts.forEach(o=>{let b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span>'+(lang==='en'?o[0]:o[1])+'</span><span>→</span>';b.onclick=()=>{answers.push(o[2]);if(qIdx<questions.length-1){qIdx++;renderQ()}else runCalc()};box.appendChild(b)})}
+function runCalc(){showScreen('#sCalc');['#st1','#st2','#st3'].forEach(id=>$(id).classList.remove('done'));score=Math.min(96,Math.max(48,answers.reduce((a,b)=>a+b,0)));setTimeout(()=>$('#st1').classList.add('done'),500);setTimeout(()=>$('#st2').classList.add('done'),1200);setTimeout(()=>$('#st3').classList.add('done'),1900);setTimeout(()=>{renderResult();showScreen('#sResult')},2600)}
+function renderResult(){$('#overloadScore').textContent=score+'%';$('#overloadBadge').textContent=lang==='en'?'HIGH DOPAMINE OVERLOAD':'ВЫСОКАЯ ДОФАМИНОВАЯ ПЕРЕГРУЗКА';$('#overloadDesc').textContent=lang==='en'?'Your reward system is overstimulated by rapid context-switching. Without a structured reset, deep focus drops by up to 60%.':'Твоя система вознаграждения перегружена быстрым переключением внимания. Без системной перезагрузки способность к глубокой работе падает на 60%.'}
 $('#buyBtn').onclick=()=>alert(lang==='en'?'Connect your Stripe / Whop checkout link here after UAE setup!':'Сюда подключается ссылка оплаты Stripe / Whop после оформления резидентства в Дубае!');
 $('#openCodeModal').onclick=()=>$('#codeModal').classList.add('open');
 $('#closeModal').onclick=()=>$('#codeModal').classList.remove('open');
-$('#activateCode').onclick=()=>{
-if($('#codeInput').value.trim().toUpperCase()==='DARSIM27'){
-localStorage.setItem('nr_pro','1');
-$('#codeModal').classList.remove('open');
-$('#statusBadge').textContent='PRO ACTIVE';
-renderApp();showScreen('#sApp');
-}else alert(lang==='en'?'Invalid code':'Неверный код');
-};
+$('#activateCode').onclick=()=>{if($('#codeInput').value.trim().toUpperCase()==='DARSIM27'){localStorage.setItem('nr_pro','1');$('#codeModal').classList.remove('open');$('#statusBadge').textContent='PRO ACTIVE';renderApp();showScreen('#sApp')}else alert(lang==='en'?'Invalid code':'Неверный код')};
 let doneDays=JSON.parse(localStorage.getItem('nr_days')||'[]');
-function renderApp(){
-let rulesBox=$('#dailyRules');rulesBox.innerHTML='';
-i18n[lang].rules.forEach(r=>{
-let d=document.createElement('label');d.className='proto-item';
-d.innerHTML=<input type="checkbox"><span>${r}</span>;
-rulesBox.appendChild(d);
-});
-let grid=$('#daysGrid');grid.innerHTML='';
-for(let i=1;i<=28;i++){
-let b=document.createElement('button');b.className='day-btn'+(doneDays.includes(i)?' done':'');
-b.textContent=(lang==='en'?'Day ':'День ')+i;
-b.onclick=()=>{doneDays=doneDays.includes(i)?doneDays.filter(x=>x!==i):[...doneDays,i];localStorage.setItem('nr_days',JSON.stringify(doneDays));renderApp()};
-grid.appendChild(b);
-}
-$('#progressText').textContent=lang==='en'?${doneDays.length} / 28 days completed:Выполнено ${doneDays.length} из 28 дней;
-}
-function updTimer(){let m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=String(timerSec%60).padStart(2,'0');$('#timerDisplay').textContent=${m}:${s}}
+function renderApp(){let rulesBox=$('#dailyRules');rulesBox.innerHTML='';i18n[lang].rules.forEach(r=>{let d=document.createElement('label');d.className='proto-item';d.innerHTML='<input type="checkbox"><span>'+r+'</span>';rulesBox.appendChild(d)});let grid=$('#daysGrid');grid.innerHTML='';for(let i=1;i<=28;i++){let b=document.createElement('button');b.type='button';b.className='day-btn'+(doneDays.includes(i)?' done':'');b.textContent=(lang==='en'?'Day ':'День ')+i;b.onclick=()=>{doneDays=doneDays.includes(i)?doneDays.filter(x=>x!==i):[...doneDays,i];localStorage.setItem('nr_days',JSON.stringify(doneDays));renderApp()};grid.appendChild(b)}$('#progressText').textContent=lang==='en'?doneDays.length+' / 28 days completed':'Выполнено '+doneDays.length+' из 28 дней'}
+function updTimer(){let m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=String(timerSec%60).padStart(2,'0');$('#timerDisplay').textContent=m+':'+s}
 $('#timerStart').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('#timerStart').textContent=i18n[lang].tStart}else{timerInt=setInterval(()=>{if(timerSec>0){timerSec--;updTimer()}else{clearInterval(timerInt);timerInt=null}},1000);$('#timerStart').textContent=lang==='en'?'Pause':'Пауза'}};
 $('#timerReset').onclick=()=>{clearInterval(timerInt);timerInt=null;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
 $('#timerMode').onclick=()=>{is90=!is90;clearInterval(timerInt);timerInt=null;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
 if(localStorage.getItem('nr_pro')==='1'){$('#statusBadge').textContent='PRO ACTIVE';renderApp();showScreen('#sApp')}
+</script>
+</body>
+</html>
