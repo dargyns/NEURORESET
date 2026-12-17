@@ -1,4 +1,4 @@
-<!doctype html>
+<script></script><!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -301,4 +301,4 @@ function updTimer(){let m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=Stri
 $('#timerStart').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('#timerStart').textContent=i18n[lang].tStart}else{timerInt=setInterval(()=>{if(timerSec>0){timerSec--;updTimer()}else{clearInterval(timerInt);timerInt=null}},1000);$('#timerStart').textContent=lang==='en'?'Pause':'Пауза'}};
 $('#timerReset').onclick=()=>{clearInterval(timerInt);timerInt=null;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
 $('#timerMode').onclick=()=>{is90=!is90;clearInterval(timerInt);timerInt=null;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
-if(localStorage.getItem('nr_pro')==='1'){$('#statusBadge').textContent='PRO ACTIVE';renderApp();showScreen('#sApp')}
+if(localStorage.getItem('nr_pro')==='1'){$('#statusBadge').textContent='PRO ACTIVE';renderApp();showScreen('#sApp')}</script>
