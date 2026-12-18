@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NeuroReset — 3D Cognitive Focus & Deep Work OS</title>
+<title>NeuroReset — Cognitive Focus & Deep Work OS</title>
 <style>
 :root{color-scheme:dark;--bg:#05070c;--card:linear-gradient(155deg,rgba(22,28,42,.82),rgba(11,14,22,.92));--line:rgba(255,255,255,.11);--muted:#8b96a8;--accent:#10b981;--accent-soft:rgba(16,185,129,.13);--blue:#38bdf8;--warn:#f59e0b;--danger:#f43f5e}
 *,*:before,*:after{box-sizing:border-box}
@@ -19,13 +19,23 @@ button{cursor:pointer;touch-action:manipulation}
 .lang-btn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#e2e8f0;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;transition:.18s}
 .lang-btn:hover{border-color:rgba(255,255,255,.28)}
 .badge{background:var(--accent-soft);border:1px solid rgba(16,185,129,.35);color:var(--accent);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600}
-.screen{display:none;padding:32px 0 72px;animation:fade .32s ease}
+.screen{display:none;padding:30px 0 72px;animation:fade .32s ease}
 .screen.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hero{text-align:center;max-width:760px;margin:6px auto 0}
-.orb-stage{position:relative;width:240px;height:240px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
-#orbCanvas{width:240px;height:240px;display:block}
-.orb-tag{position:absolute;bottom:10px;background:rgba(10,14,22,.82);border:1px solid rgba(56,189,248,.35);color:var(--blue);font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;backdrop-filter:blur(8px);pointer-events:none}
+.hero{text-align:center;max-width:760px;margin:4px auto 0}
+.orb-stage{position:relative;width:min(560px,100%);height:285px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+#orbCanvas{width:275px;height:275px;display:block;z-index:2}
+.float-chip{position:absolute;background:rgba(14,18,28,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);padding:8px 13px;border-radius:12px;font-size:12px;font-weight:600;color:#e2e8f0;box-shadow:0 12px 28px rgba(0,0,0,.5);display:flex;align-items:center;gap:7px;transition:.35s;z-index:3;white-space:nowrap}
+.float-chip i{width:7px;height:7px;border-radius:50%;background:var(--danger);box-shadow:0 0 8px var(--danger);transition:.35s}
+.float-chip.clean i{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.fc1{top:24px;left:8px;animation:flt 5s ease-in-out infinite}
+.fc2{top:42px;right:8px;animation:flt 6s ease-in-out infinite .8s}
+.fc3{bottom:24px;left:24px;animation:flt 5.5s ease-in-out infinite 1.4s}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.state-switch{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px;gap:4px}
+.sw-btn{border:0;background:transparent;color:var(--muted);padding:7px 15px;border-radius:99px;font-size:12px;font-weight:600;transition:.2s}
+.sw-btn.active{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+.sw-btn.active.clean{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(16,185,129,.35)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:12px;font-weight:600;background:var(--accent-soft);border:1px solid rgba(16,185,129,.28);padding:6px 14px;border-radius:99px;margin-bottom:16px}
 h1{font-size:clamp(31px,5vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px}
 h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -37,12 +47,13 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .btn.emerald:active{box-shadow:0 1px 0 #047857}
 .btn.secondary{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:#e2e8f0;border:1px solid var(--line);box-shadow:0 3px 0 rgba(0,0,0,.45);padding:11px 16px;font-size:13px;font-weight:600}
 .btn.secondary:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.09)}
+.btn.locked-btn{opacity:.55;cursor:not-allowed}
 .metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:left}
 .m-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(16px)}
 .m-card strong{display:block;font-size:18px;font-weight:700;color:#fff;margin-bottom:4px}
 .m-card span{font-size:13px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15);backdrop-filter:blur(18px)}
-.card-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.card-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .quiz-box{max-width:630px;margin:10px auto 0}
 .q-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
 .bar{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:26px}
@@ -86,9 +97,14 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .price-tag s{font-size:18px;color:var(--muted);margin-left:8px}
 .dash-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding:18px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
 .ring-wrap{display:flex;align-items:center;gap:16px}
-.ring-svg{width:56px;height:56px;transform:rotate(-90deg)}
+.ring-svg{width:58px;height:58px;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
 .ring-fg{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:.4s stroke-dashoffset}
+.xp-bar{height:5px;width:210px;max-width:100%;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:6px}
+.xp-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));transition:.35s width}
+.unlock-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.u-card{padding:14px 16px;border-radius:15px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.u-card.unlocked{border-color:rgba(16,185,129,.38);background:rgba(16,185,129,.08)}
 .input-row{display:flex;gap:8px;margin-top:8px}
 .input-row input{flex:1;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:#080b12;color:#f8fafc;font-size:14px}
 .timer-display{font-size:56px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}
@@ -96,9 +112,9 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .dump-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px}
 .dump-item button{background:none;border:0;color:var(--muted);font-size:14px;padding:0 4px}
 .right-col{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.week-bars{display:flex;align-items:flex-end;gap:8px;height:92px;padding-top:12px}
+.week-bars{display:flex;align-items:flex-end;gap:8px;height:100px;padding-top:14px}
 .w-bar{flex:1;height:100%;background:rgba(255,255,255,.04);border-radius:8px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.w-bar>i{display:block;width:100%;background:linear-gradient(180deg,var(--blue),rgba(56,189,248,.2));border-radius:8px;transition:.3s height}
+.w-bar>i{display:block;width:100%;background:linear-gradient(180deg,var(--blue),rgba(56,189,248,.22));border-radius:8px;transition:.35s height}
 .w-bar span{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:#cbd5e1}
 .log-list{display:grid;gap:8px;max-height:175px;overflow-y:auto}
 .log-item{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px}
@@ -107,15 +123,21 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .day-btn.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(56,189,248,.22)}
 .day-btn.done{background:var(--accent);color:#031b11;border-color:var(--accent);font-weight:700}
 .mission-box{margin-top:16px;padding:18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.cycle-banner{margin-top:16px;padding:18px;border-radius:14px;background:var(--accent-soft);border:1px solid rgba(16,185,129,.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;background:rgba(4,6,10,.86);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal{position:fixed;inset:0;background:rgba(4,6,10,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
 .modal.open{display:flex}
-.modal-box{background:#0f131c;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:24px;max-width:440px;width:100%}
+.modal-box{background:#0f131c;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px;max-width:460px;width:100%;box-shadow:0 28px 60px rgba(0,0,0,.65)}
+.victory-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,rgba(16,185,129,.22),rgba(5,7,12,.97) 70%);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:20px;z-index:150;text-align:center}
+.victory-overlay.open{display:flex;animation:fade .35s ease}
+.victory-card{max-width:520px;width:100%;background:var(--card);border:1px solid rgba(16,185,129,.45);border-radius:26px;padding:34px 28px;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.v-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.v-stat{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.v-stat strong{display:block;font-size:20px;color:var(--accent)}
 input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#07090e;color:#fff;margin:12px 0}
 .breath-circle{width:120px;height:120px;border-radius:50%;margin:22px auto;background:radial-gradient(circle,rgba(16,185,129,.35),rgba(16,185,129,.05));border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.85)}50%{transform:scale(1.18)}}
 .footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:760px){.grid2,.grid3,.metrics-strip,.features-grid{grid-template-columns:1fr}.btn{width:100%}.price-row{flex-direction:column;align-items:stretch;text-align:center}.days-grid{grid-template-columns:repeat(4,1fr)}.input-row{flex-direction:column}}
+@media(max-width:760px){.grid2,.grid3,.metrics-strip,.features-grid,.unlock-strip,.v-stats{grid-template-columns:1fr}.btn{width:100%}.price-row{flex-direction:column;align-items:stretch;text-align:center}.days-grid{grid-template-columns:repeat(4,1fr)}.input-row{flex-direction:column}}
+@media(max-width:640px){.orb-stage{height:245px}#orbCanvas{width:225px;height:225px}.float-chip{font-size:11px;padding:6px 10px}.fc1{top:6px;left:0}.fc2{top:6px;right:0}.fc3{bottom:6px;left:50%;transform:translateX(-50%);animation:none}}
 </style>
 </head>
 <body>
@@ -132,10 +154,16 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
   <div class="screen active" id="sLanding">
     <div class="hero">
       <div class="orb-stage">
-        <canvas id="orbCanvas" width="480" height="480"></canvas>
-        <div class="orb-tag" data-i18n="orbTag">Interactive 3D Neural Field · Move cursor</div>
+        <div class="float-chip fc1" id="chip1"><i></i><span>47 tab switches / hr</span></div>
+        <div class="float-chip fc2" id="chip2"><i></i><span>2.8h daily doomscrolling</span></div>
+        <div class="float-chip fc3" id="chip3"><i></i><span>Morning brain fog</span></div>
+        <canvas id="orbCanvas" width="560" height="560"></canvas>
       </div>
-      <div class="eyebrow" data-i18n="eyebrow">Cognitive Focus &amp; Deep Work System</div>
+      <div class="state-switch">
+        <button class="sw-btn active" id="swChaos" type="button" data-i18n="swChaos">⚡ Overstimulated (Now)</button>
+        <button class="sw-btn" id="swFocus" type="button" data-i18n="swFocus">✦ Deep Focus (Day 28)</button>
+      </div>
+      <div><div class="eyebrow" data-i18n="eyebrow">Cognitive Focus &amp; Deep Work System</div></div>
       <h1 data-i18n="heroTitle">Reclaim Your Deep Focus and <em>Reset Your Brain in 28-Day Cycles</em></h1>
       <p class="sub" data-i18n="heroSub">Take the 60-second neuro-focus diagnostic to measure your dopamine baseline, calculate hidden attention losses, and unlock your personal Deep Work Operating System.</p>
       <button class="btn emerald" id="startQuiz" type="button" data-i18n="startBtn">Start 60-Second Diagnostic →</button>
@@ -214,11 +242,13 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
         <div>
           <div style="font-size:12px;color:var(--muted)" id="cycleLabel">Cycle #1 · Baseline Reset</div>
           <strong style="font-size:19px" id="rankBadge">Level 1 · Dopamine Novice</strong>
-          <div style="font-size:12px;color:var(--accent);margin-top:2px" id="xpInfo">0 XP · 0.0 hrs Deep Work</div>
+          <div style="font-size:12px;color:var(--accent);margin-top:2px" id="xpInfo">0 / 300 XP to Level 2</div>
+          <div class="xp-bar"><i id="xpFill" style="width:0%"></i></div>
         </div>
       </div>
       <button class="btn secondary" id="openPanicModal" type="button" data-i18n="panicBtn">⚡ Need Focus Now (3-Min Reset)</button>
     </div>
+    <div class="unlock-strip" id="unlockStrip"></div>
     <div class="grid2">
       <div class="card">
         <div class="card-label"><span data-i18n="timerEyebrow">Deep Work Session Engine</span><span id="timerModeLabel">45 min sprint</span></div>
@@ -231,6 +261,7 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
           <button class="btn secondary" id="timerFinish" type="button" data-i18n="tFinish">Complete &amp; Log</button>
           <button class="btn secondary" id="timerReset" type="button">Reset</button>
           <button class="btn secondary" id="timerMode" type="button">45 / 90m</button>
+          <button class="btn secondary locked-btn" id="monkBtn" type="button">🔒 120m Monk (LVL 2)</button>
         </div>
         <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
           <div class="card-label"><span data-i18n="dumpEyebrow">Distraction Dump (Park stray thoughts)</span></div>
@@ -255,12 +286,20 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
     <div class="card" style="margin-top:18px">
       <div class="card-label"><span id="protocolTitle">Cycle #1 · 28-Day Protocol</span><span id="progressText">0 / 28 days</span></div>
       <div class="days-grid" id="daysGrid"></div>
-      <div id="cycleCompleteBanner"></div>
       <div class="mission-box" id="missionBox"></div>
     </div>
   </div>
 </div>
 <div class="footer"><div class="wrap">NeuroReset by Darsim Labs · Cognitive Focus &amp; Deep Work OS</div></div>
+<div class="victory-overlay" id="victoryOverlay">
+  <div class="victory-card">
+    <div class="eyebrow" id="vBadge">Cycle #1 Complete</div>
+    <h2 style="font-size:32px;margin:6px 0 10px" id="vTitle">28-Day Protocol Mastered!</h2>
+    <p style="color:var(--muted);margin:0" id="vSub">You rewired your attention baseline and unlocked the next difficulty tier.</p>
+    <div class="v-stats" id="vStats"></div>
+    <button class="btn emerald" id="advanceCycleBtn" type="button" style="width:100%">Advance to Cycle #2 →</button>
+  </div>
+</div>
 <div class="modal" id="codeModal">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center"><strong id="mTitle">Activate Workspace</strong><button id="closeModal" type="button" style="background:none;border:0;color:#fff;font-size:20px">✕</button></div>
@@ -280,32 +319,48 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
 </div>
 <script>
 const $=s=>document.querySelector(s);
-let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,is90=false,selDay=1,sessionElapsed=0;
+let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,timerModeIdx=0,selDay=1,sessionElapsed=0,orbFocus=false;
 (function initOrb(){
   const c=$('#orbCanvas');if(!c)return;
-  const ctx=c.getContext('2d'),pts=[],rings=[{r:155,tilt:.55,spd:.008,col:'rgba(16,185,129,.35)'},{r:130,tilt:-.75,spd:-.011,col:'rgba(56,189,248,.3)'}];
+  const ctx=c.getContext('2d'),pts=[],rings=[{r:195,tilt:.52,col:'rgba(16,185,129,.32)'},{r:168,tilt:-.72,col:'rgba(56,189,248,.28)'},{r:142,tilt:.18,col:'rgba(255,255,255,.14)'}];
   let mx=0,my=0,ang=0;
-  for(let i=0;i<95;i++){
-    let phi=Math.acos(-1+(2*i)/95),theta=Math.sqrt(95*Math.PI)*phi;
-    pts.push({x:115*Math.cos(theta)*Math.sin(phi),y:115*Math.sin(theta)*Math.sin(phi),z:115*Math.cos(phi)});
+  for(let i=0;i<85;i++){
+    let phi=Math.acos(-1+(2*i)/85),theta=Math.sqrt(85*Math.PI)*phi;
+    pts.push({x:135*Math.cos(theta)*Math.sin(phi),y:135*Math.sin(theta)*Math.sin(phi),z:135*Math.cos(phi),ph:i*.4});
   }
-  window.addEventListener('pointermove',e=>{let rect=c.getBoundingClientRect();mx=((e.clientX-rect.left)/rect.width-.5)*1.2;my=((e.clientY-rect.top)/rect.height-.5)*1.2});
+  window.addEventListener('pointermove',e=>{let rect=c.getBoundingClientRect();mx=((e.clientX-rect.left)/rect.width-.5)*1.4;my=((e.clientY-rect.top)/rect.height-.5)*1.4});
   function draw(){
-    ctx.clearRect(0,0,480,480);ang+=.009;
+    ctx.clearRect(0,0,560,560);ang+=orbFocus?.007:.018;
     let rx=ang*.7+my,ry=ang+mx;
-    let grd=ctx.createRadialGradient(240,240,10,240,240,170);
-    grd.addColorStop(0,'rgba(16,185,129,.22)');grd.addColorStop(.6,'rgba(56,189,248,.06)');grd.addColorStop(1,'transparent');
-    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(240,240,170,0,Math.PI*2);ctx.fill();
+    let grd=ctx.createRadialGradient(280,280,12,280,280,210);
+    if(orbFocus){grd.addColorStop(0,'rgba(16,185,129,.26)');grd.addColorStop(.6,'rgba(56,189,248,.08)');}
+    else{grd.addColorStop(0,'rgba(244,63,94,.22)');grd.addColorStop(.6,'rgba(245,158,11,.07)');}
+    grd.addColorStop(1,'transparent');
+    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(280,280,210,0,Math.PI*2);ctx.fill();
     rings.forEach((rg,idx)=>{
-      ctx.save();ctx.translate(240,240);ctx.rotate(rg.tilt+Math.sin(ang+idx)*.15);
-      ctx.strokeStyle=rg.col;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,rg.r,rg.r*.36,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+      ctx.save();ctx.translate(280,280);ctx.rotate(rg.tilt+Math.sin(ang+idx)*.16);
+      ctx.strokeStyle=orbFocus?rg.col:'rgba(244,63,94,.25)';ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(0,0,rg.r,rg.r*.34,0,0,Math.PI*2);ctx.stroke();ctx.restore();
     });
+    let proj=[];
     pts.forEach(p=>{
-      let y1=p.y*Math.cos(rx)-p.z*Math.sin(rx),z1=p.y*Math.sin(rx)+p.z*Math.cos(rx);
-      let x2=p.x*Math.cos(ry)+z1*Math.sin(ry),z2=-p.x*Math.sin(ry)+z1*Math.cos(ry);
-      let sc=340/(340+z2),px=240+x2*sc,py=240+y1*sc,al=Math.max(.18,Math.min(1,(z2+130)/240));
-      ctx.fillStyle=z2<0?'rgba(52,211,153,'+al+')':'rgba(56,189,248,'+(al*.7)+')';
-      ctx.beginPath();ctx.arc(px,py,2.6*sc,0,Math.PI*2);ctx.fill();
+      let jit=orbFocus?0:Math.sin(ang*5+p.ph)*9;
+      let px0=p.x+jit,py0=p.y-jit,pz0=p.z+jit;
+      let y1=py0*Math.cos(rx)-pz0*Math.sin(rx),z1=py0*Math.sin(rx)+pz0*Math.cos(rx);
+      let x2=px0*Math.cos(ry)+z1*Math.sin(ry),z2=-px0*Math.sin(ry)+z1*Math.cos(ry);
+      let sc=380/(380+z2),sx=280+x2*sc,sy=280+y1*sc;
+      proj.push({x:sx,y:sy,z:z2,sc:sc});
+    });
+    ctx.lineWidth=.8;
+    for(let i=0;i<proj.length;i+=2){
+      for(let j=i+1;j<proj.length;j+=5){
+        let dx=proj[i].x-proj[j].x,dy=proj[i].y-proj[j].y,d=dx*dx+dy*dy;
+        if(d<3600){ctx.strokeStyle=orbFocus?'rgba(52,211,153,.14)':'rgba(251,113,133,.13)';ctx.beginPath();ctx.moveTo(proj[i].x,proj[i].y);ctx.lineTo(proj[j].x,proj[j].y);ctx.stroke();}
+      }
+    }
+    proj.forEach(p=>{
+      let al=Math.max(.2,Math.min(1,(p.z+150)/260));
+      ctx.fillStyle=orbFocus?(p.z<0?'rgba(52,211,153,'+al+')':'rgba(56,189,248,'+(al*.8)+')'):(p.z<0?'rgba(244,63,94,'+al+')':'rgba(251,191,36,'+(al*.85)+')');
+      ctx.beginPath();ctx.arc(p.x,p.y,2.8*p.sc,0,Math.PI*2);ctx.fill();
     });
     requestAnimationFrame(draw);
   }
@@ -313,7 +368,7 @@ let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,is90=false,
 })();
 const i18n={
 en:{
-orbTag:'Interactive 3D Neural Field · Move cursor',
+swChaos:'⚡ Overstimulated (Now)',swFocus:'✦ Deep Focus (Day 28)',
 eyebrow:'Cognitive Focus & Deep Work System',
 heroTitle:'Reclaim Your Deep Focus and <em>Reset Your Brain in 28-Day Cycles</em>',
 heroSub:'Take the 60-second neuro-focus diagnostic to measure your dopamine baseline, calculate hidden attention losses, and unlock your personal Deep Work Operating System.',
@@ -330,7 +385,7 @@ priceNote:'One-time payment · Instant lifetime access · 14-day guarantee',
 buyBtn:'Unlock Full Access — $24.99 →',
 codeBtn:'Already have an access code?',
 lockTxt:'🔒 Endless Cycles + Task-Linked Timer & Session Log Locked',
-features:['✓ Endless 28-day progression cycles (Reset → Monk Mode)','✓ Task-linked Deep Work timer & permanent session log','✓ Distraction Dump to park stray urges mid-session','✓ Interactive 3-minute brain reset & breathing protocol'],
+features:['✓ Endless 28-day progression cycles (Reset → Monk Mode)','✓ XP progression unlocking 120m Monk Timer & Pro Protocols','✓ Distraction Dump to park stray urges mid-session','✓ Interactive 3-minute brain reset & breathing protocol'],
 blur:['Cycle #1 · Day 1: Morning Phone Lock & Dopamine Baseline Reset','Cycle #1 · Day 14: Attention Rewiring & Zero Short-Form Loops','Cycle #2 · Day 1: 4-Hour Deep Work Output Sprint Protocol'],
 panicBtn:'⚡ Need Focus Now (3-Min Reset)',
 timerEyebrow:'Deep Work Session Engine',tStart:'Start Session',tPause:'Pause',tFinish:'Complete & Log',tReset:'Reset',
@@ -341,7 +396,7 @@ mTitle:'Activate Workspace',mSub:'Enter your access code (test code: DARSIM27)',
 pModalTitle:'3-Minute Brain Reset',pModalSub:'Follow the circle: 4s inhale · 4s hold · 4s exhale to kill urge loops.',pMicroStep:'Then commit to just 5 minutes on your single task.',start5Min:'Start 5-Minute Anti-Resistance Sprint →'
 },
 ru:{
-orbTag:'Живая 3D-нейросфера фокуса · Подвигай курсором',
+swChaos:'⚡ Перегрузка (Сейчас)',swFocus:'✦ Глубокий фокус (День 28)',
 eyebrow:'Система когнитивного фокуса и Deep Work',
 heroTitle:'Верни глубокий фокус и <em>перезагрузи мозг за 28-дневные циклы</em>',
 heroSub:'Пройди 60-секундную нейро-диагностику, узнай свой реальный индекс перегрузки, посчитай скрытые потери времени и открой персональную систему Deep Work OS.',
@@ -358,7 +413,7 @@ priceNote:'Разовый платёж · Доступ навсегда · Га�
 buyBtn:'Открыть полный доступ — $24.99 →',
 codeBtn:'Уже есть код доступа?',
 lockTxt:'🔒 Бесконечные циклы + Таймер под задачу и Журнал сессий закрыты',
-features:['✓ Бесконечные циклы по 28 дней (Детокс → Monk Mode)','✓ Привязка таймера к задаче и журнал сессий','✓ Парковка отвлекающих мыслей прямо во время работы','✓ Интерактивный 3-минутный протокол выхода из ступора'],
+features:['✓ Бесконечные циклы по 28 дней (Детокс → Monk Mode)','✓ Прокачка XP открывает 120-мин Monk таймер и PRO-протоколы','✓ Парковка отвлекающих мыслей прямо во время работы','✓ Интерактивный 3-минутный протокол выхода из ступора'],
 blur:['Цикл №1 · День 1: Утренняя блокировка телефона и сброс дофамина','Цикл №1 · День 14: Перестройка внимания без коротких роликов','Цикл №2 · День 1: Протокол выхода на 4 часа глубокого фокуса'],
 panicBtn:'⚡ Выйти из ступора (3 мин)',
 timerEyebrow:'Движок глубокой работы (Deep Work)',tStart:'Запустить сессию',tPause:'Пауза',tFinish:'Завершить в лог',tReset:'Сброс',
@@ -387,8 +442,19 @@ const missions=[
 ['Evening Screen Sunset','Switch all screens off 60 minutes before bed to allow natural melatonin and baseline dopamine recovery.','Вечерний закат экранов','Выключи все экраны за 60 минут до сна, чтобы восстановить естественный мелатонин и базовый дофамин.'],
 ['Weekly Audit & Lock-In','Review your Completed Deep Work Sessions log for this week. Identify your peak focus hours and protect them.','Аудит недели и фиксация','Посмотри свой Журнал выполненных сессий за неделю. Определи часы максимальной продуктивности и защити их.']
 ];
-const cycleNames=[['Baseline Reset','Базовый детокс'],['Deep Output Sprint','Спринт высокой отдачи'],['Monk Mode Protocol','Режим монаха'],['Mastery & Scale','Мастерство и масштаб']];
+const cycleNames=[['Baseline Reset','Базовый детокс'],['Deep Output Sprint (Hard)','Спринт высокой отдачи (Усложнённый)'],['Monk Mode Protocol (Pro)','Режим монаха (Профи)'],['Mastery & Scale','Мастерство и масштаб']];
 const ranks=['Dopamine Novice','Focus Builder','Distraction Filter','Deep Work Sprinter','Flow Architect','Neuro Master'];
+function setHeroState(focus){
+  orbFocus=focus;
+  $('#swChaos').className='sw-btn'+(focus?'':' active');
+  $('#swFocus').className='sw-btn'+(focus?' active clean':'');
+  const txt=focus
+    ?(lang==='en'?['4.0h Deep Work / day','Zero urge loops','+1,140 hrs reclaimed / yr']:['4.0 ч. глубокой работы / день','Ноль срывов в скроллинг','+1 140 часов возвращено / год'])
+    :(lang==='en'?['47 tab switches / hr','2.8h daily doomscrolling','Morning brain fog']:['47 переключений вкладок / ч','2.8 ч. скроллинга в день','Утренний туман в голове']);
+  [1,2,3].forEach((n,i)=>{let el=$('#chip'+n);el.className='float-chip fc'+n+(focus?' clean':'');el.querySelector('span').textContent=txt[i];});
+}
+$('#swChaos').onclick=()=>setHeroState(false);
+$('#swFocus').onclick=()=>setHeroState(true);
 function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;if(i18n[lang][k])el.innerHTML=i18n[lang][k]});
   $('#priceNote').textContent=i18n[lang].priceNote;
@@ -407,6 +473,7 @@ function applyLang(){
   $('#dumpInput').placeholder=i18n[lang].dumpPh;
   $('#timerStart').textContent=timerInt?i18n[lang].tPause:i18n[lang].tStart;
   $('#timerReset').textContent=i18n[lang].tReset;
+  setHeroState(orbFocus);
   if($('#sQuiz').classList.contains('active'))renderQ();
   if($('#sResult').classList.contains('active'))renderResult();
   renderApp();
@@ -474,28 +541,44 @@ $('#closePanic').onclick=()=>$('#panicModal').classList.remove('open');
 $('#start5Min').onclick=()=>{$('#panicModal').classList.remove('open');clearInterval(timerInt);timerInt=null;timerSec=300;sessionElapsed=0;updTimer();$('#timerModeLabel').textContent='5 min reset';$('#timerStart').click()};
 let cycleNum=Number(localStorage.getItem('nr_cycle')||'1'),doneDays=JSON.parse(localStorage.getItem('nr_days')||'[]'),minsLogged=Number(localStorage.getItem('nr_mins')||'0');
 let dumps=JSON.parse(localStorage.getItem('nr_dumps')||'[]'),logs=JSON.parse(localStorage.getItem('nr_logs')||'[]'),weekMins=JSON.parse(localStorage.getItem('nr_week')||'[0,0,0,0,0,0,0]');
+function addWeekPulse(m){let wd=(new Date().getDay()+6)%7;weekMins[wd]=Math.max(0,weekMins[wd]+m);localStorage.setItem('nr_week',JSON.stringify(weekMins))}
 $('#addDump').onclick=()=>{let v=$('#dumpInput').value.trim();if(!v)return;dumps.unshift(v);localStorage.setItem('nr_dumps',JSON.stringify(dumps));$('#dumpInput').value='';renderApp()};
 function logSession(mins){
   let t=$('#sessionTaskInput').value.trim()||(lang==='en'?'Deep Focus Sprint':'Спринт глубокого фокуса');
-  let m=Math.max(1,mins),d=new Date().toLocaleDateString(),wd=(new Date().getDay()+6)%7;
-  weekMins[wd]+=m;localStorage.setItem('nr_week',JSON.stringify(weekMins));
+  let m=Math.max(1,mins),d=new Date().toLocaleDateString();
+  addWeekPulse(m);
   logs.unshift({t:t,m:m,d:d});localStorage.setItem('nr_logs',JSON.stringify(logs.slice(0,30)));
   minsLogged+=m;localStorage.setItem('nr_mins',String(minsLogged));$('#sessionTaskInput').value='';renderApp();
 }
+function openVictory(){
+  let nextC=cycleNames[cycleNum%cycleNames.length][lang==='en'?0:1];
+  $('#vBadge').textContent=(lang==='en'?'Cycle #'+cycleNum+' Completed':'Цикл №'+cycleNum+' завершён');
+  $('#vTitle').textContent=lang==='en'?'28-Day Protocol Mastered!':'28 дней пройдены на 100%!';
+  $('#vSub').textContent=lang==='en'?'Your baseline focus is upgraded. Step up to the next difficulty tier: '+nextC:'Ты перепрошил привычки фокуса. Переходи на следующий усложнённый этап: '+nextC;
+  $('#vStats').innerHTML='<div class="v-stat"><strong>28 / 28</strong><span style="font-size:12px;color:var(--muted)">'+(lang==='en'?'Days Done':'Дней закрыто')+'</span></div><div class="v-stat"><strong>+500 XP</strong><span style="font-size:12px;color:var(--muted)">'+(lang==='en'?'Cycle Bonus':'Бонус цикла')+'</span></div><div class="v-stat"><strong>LVL '+(cycleNum+1)+'</strong><span style="font-size:12px;color:var(--muted)">'+(lang==='en'?'Next Stage':'Новый этап')+'</span></div>';
+  $('#advanceCycleBtn').textContent=(lang==='en'?'Enter Cycle #'+(cycleNum+1)+' ('+nextC+') →':'Перейти на Цикл №'+(cycleNum+1)+' ('+nextC+') →');
+  $('#victoryOverlay').classList.add('open');
+}
+$('#advanceCycleBtn').onclick=()=>{cycleNum++;doneDays=[];selDay=1;minsLogged+=60;localStorage.setItem('nr_cycle',String(cycleNum));localStorage.setItem('nr_days','[]');localStorage.setItem('nr_mins',String(minsLogged));$('#victoryOverlay').classList.remove('open');renderApp()};
 function renderApp(){
   let cName=cycleNames[(cycleNum-1)%cycleNames.length][lang==='en'?0:1];
   $('#cycleLabel').textContent=(lang==='en'?'Cycle #':'Цикл №')+cycleNum+' · '+cName;
   $('#protocolTitle').textContent=(lang==='en'?'Cycle #':'Цикл №')+cycleNum+' · '+(lang==='en'?'28-Day Protocol':'Протокол на 28 дней');
-  let xp=(cycleNum-1)*2800+doneDays.length*100+minsLogged*2,lvl=Math.min(6,Math.floor(xp/400)+1);
+  let xp=(cycleNum-1)*3300+doneDays.length*100+minsLogged*2,lvl=Math.min(6,Math.floor(xp/300)+1),nextXp=lvl*300;
   $('#rankBadge').textContent='Level '+lvl+' · '+ranks[lvl-1];
-  $('#xpInfo').textContent=xp+' XP · '+(minsLogged/60).toFixed(1)+(lang==='en'?' hrs Deep Work':' ч. в фокусе');
+  $('#xpInfo').textContent=xp+' / '+nextXp+' XP · '+(minsLogged/60).toFixed(1)+(lang==='en'?' hrs Deep Work':' ч. в фокусе');
+  $('#xpFill').style.width=Math.min(100,Math.round(((xp%300)/300)*100))+'%';
+  let hasMonk=lvl>=2,hasProProto=lvl>=3;
+  $('#monkBtn').className='btn secondary'+(hasMonk?'':' locked-btn');
+  $('#monkBtn').textContent=hasMonk?'⚡ 120m Monk Mode':'🔒 120m Monk (LVL 2)';
+  $('#unlockStrip').innerHTML='<div class="u-card '+(hasMonk?'unlocked':'')+'"><span>'+(lang==='en'?'⚡ 120-Min Monk Mode Timer':'⚡ Таймер Monk Mode (120 мин)')+'</span><strong>'+(hasMonk?(lang==='en'?'Unlocked':'Открыто'):'300 XP (LVL 2)')+'</strong></div><div class="u-card '+(hasProProto?'unlocked':'')+'"><span>'+(lang==='en'?'🧠 Hardcore Rewiring Multiplier (2x XP)':'🧠 Усиленный протокол (2x XP)')+'</span><strong>'+(hasProProto?(lang==='en'?'Unlocked':'Открыто'):'600 XP (LVL 3)')+'</strong></div>';
   let pct=doneDays.length/28;$('#ringFg').style.strokeDashoffset=String(163.36*(1-pct));
   let dl=$('#dumpList');dl.innerHTML='';
   dumps.forEach((txt,idx)=>{let r=document.createElement('div');r.className='dump-item';r.innerHTML='<span>'+txt+'</span><button type="button">✕</button>';r.querySelector('button').onclick=()=>{dumps.splice(idx,1);localStorage.setItem('nr_dumps',JSON.stringify(dumps));renderApp()};dl.appendChild(r)});
   let wSum=weekMins.reduce((a,b)=>a+b,0),wMax=Math.max(45,...weekMins),wDays=lang==='en'?['M','T','W','T','F','S','S']:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-  $('#weekTotal').textContent=wSum+(lang==='en'?' min this week':' мин за неделю');
+  $('#weekTotal').textContent=wSum+(lang==='en'?' pts this week':' балл. за неделю');
   let wb=$('#weekBars');wb.innerHTML='';
-  weekMins.forEach((val,i)=>{let h=Math.max(12,Math.round((val/wMax)*100)),col=document.createElement('div');col.className='w-bar';col.innerHTML='<i style="height:'+h+'%"></i><span>'+wDays[i]+'</span>';wb.appendChild(col)});
+  weekMins.forEach((val,i)=>{let h=val>0?Math.max(18,Math.round((val/wMax)*100)):8,col=document.createElement('div');col.className='w-bar';col.innerHTML='<i style="height:'+h+'%"></i><span>'+wDays[i]+'</span>';wb.appendChild(col)});
   $('#logCount').textContent=logs.length+(lang==='en'?' sessions':' сессий');
   let ll=$('#logList');ll.innerHTML='';
   if(!logs.length)ll.innerHTML='<div style="color:var(--muted);font-size:13px">'+(lang==='en'?'Write a task above the timer and finish a session to log it here.':'Впиши задачу над таймером и заверши сессию, чтобы она появилась здесь.')+'</div>';
@@ -503,22 +586,23 @@ function renderApp(){
   let grid=$('#daysGrid');grid.innerHTML='';
   for(let i=1;i<=28;i++){let b=document.createElement('button');b.type='button';b.className='day-btn'+(doneDays.includes(i)?' done':'')+(selDay===i?' selected':'');b.textContent=(lang==='en'?'Day ':'День ')+i;b.onclick=()=>{selDay=i;renderApp()};grid.appendChild(b)}
   $('#progressText').textContent=doneDays.length+' / 28 '+(lang==='en'?'days':'дней');
-  let ban=$('#cycleCompleteBanner');
-  if(doneDays.length===28){
-    let nextC=cycleNames[cycleNum%cycleNames.length][lang==='en'?0:1];
-    ban.innerHTML='<div class="cycle-banner"><div><strong>'+(lang==='en'?'Cycle #'+cycleNum+' Completed!':'Цикл №'+cycleNum+' пройден!')+'</strong><div style="font-size:13px;color:var(--muted)">'+(lang==='en'?'Ready to advance to Cycle #'+(cycleNum+1)+' ('+nextC+')':'Готов перейти на Цикл №'+(cycleNum+1)+' ('+nextC+')')+'</div></div><button class="btn emerald" id="nextCycleBtn" type="button">'+(lang==='en'?'Start Cycle #'+(cycleNum+1)+' →':'Начать Цикл №'+(cycleNum+1)+' →')+'</button></div>';
-    $('#nextCycleBtn').onclick=()=>{cycleNum++;doneDays=[];selDay=1;localStorage.setItem('nr_cycle',String(cycleNum));localStorage.setItem('nr_days','[]');renderApp()};
-  }else ban.innerHTML='';
   let m=missions[(selDay-1)%missions.length],isDone=doneDays.includes(selDay),title=lang==='en'?m[0]:m[2],desc=lang==='en'?m[1]:m[3];
   let btnTxt=isDone?(lang==='en'?'✓ Day '+selDay+' Completed (Undo)':'✓ День '+selDay+' выполнен (Отменить)'):(lang==='en'?'Mark Day '+selDay+' Complete (+100 XP) →':'Отметить День '+selDay+' (+100 XP) →');
   $('#missionBox').innerHTML='<div style="font-size:12px;font-weight:600;color:var(--blue)">'+(lang==='en'?'Day '+selDay+' Mission · Week '+Math.ceil(selDay/7):'Миссия Дня '+selDay+' · Неделя '+Math.ceil(selDay/7))+'</div><h3 style="margin:6px 0 8px">'+title+'</h3><p style="color:var(--muted);margin:0 0 14px;font-size:14px">'+desc+'</p><button class="btn emerald" id="toggleDayBtn" type="button">'+btnTxt+'</button>';
-  $('#toggleDayBtn').onclick=()=>{doneDays=doneDays.includes(selDay)?doneDays.filter(x=>x!==selDay):[...doneDays,selDay];localStorage.setItem('nr_days',JSON.stringify(doneDays));renderApp()};
+  $('#toggleDayBtn').onclick=()=>{
+    if(doneDays.includes(selDay)){doneDays=doneDays.filter(x=>x!==selDay);addWeekPulse(-25);}
+    else{doneDays=[...doneDays,selDay];addWeekPulse(25);}
+    localStorage.setItem('nr_days',JSON.stringify(doneDays));
+    renderApp();
+    if(doneDays.length===28)openVictory();
+  };
 }
 function updTimer(){let m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=String(timerSec%60).padStart(2,'0');$('#timerDisplay').textContent=m+':'+s}
-$('#timerStart').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('#timerStart').textContent=i18n[lang].tStart}else{timerInt=setInterval(()=>{if(timerSec>0){timerSec--;sessionElapsed++;updTimer()}else{clearInterval(timerInt);timerInt=null;logSession(Math.round(sessionElapsed/60));sessionElapsed=0;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart}},1000);$('#timerStart').textContent=i18n[lang].tPause}};
-$('#timerFinish').onclick=()=>{clearInterval(timerInt);timerInt=null;logSession(Math.max(1,Math.round(sessionElapsed/60)));sessionElapsed=0;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
-$('#timerReset').onclick=()=>{clearInterval(timerInt);timerInt=null;sessionElapsed=0;timerSec=is90?5400:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
-$('#timerMode').onclick=()=>{is90=!is90;clearInterval(timerInt);timerInt=null;sessionElapsed=0;timerSec=is90?5400:2700;$('#timerModeLabel').textContent=is90?'90 min deep block':'45 min sprint';updTimer();$('#timerStart').textContent=i18n[lang].tStart};
+$('#timerStart').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('#timerStart').textContent=i18n[lang].tStart}else{timerInt=setInterval(()=>{if(timerSec>0){timerSec--;sessionElapsed++;updTimer()}else{clearInterval(timerInt);timerInt=null;logSession(Math.round(sessionElapsed/60));sessionElapsed=0;timerSec=2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart}},1000);$('#timerStart').textContent=i18n[lang].tPause}};
+$('#timerFinish').onclick=()=>{clearInterval(timerInt);timerInt=null;logSession(Math.max(1,Math.round(sessionElapsed/60)));sessionElapsed=0;timerSec=2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
+$('#timerReset').onclick=()=>{clearInterval(timerInt);timerInt=null;sessionElapsed=0;timerSec=timerModeIdx===1?5400:timerModeIdx===2?7200:2700;updTimer();$('#timerStart').textContent=i18n[lang].tStart};
+$('#timerMode').onclick=()=>{timerModeIdx=timerModeIdx===1?0:1;clearInterval(timerInt);timerInt=null;sessionElapsed=0;timerSec=timerModeIdx===1?5400:2700;$('#timerModeLabel').textContent=timerModeIdx===1?'90 min deep block':'45 min sprint';updTimer();$('#timerStart').textContent=i18n[lang].tStart};
+$('#monkBtn').onclick=()=>{let xp=(cycleNum-1)*3300+doneDays.length*100+minsLogged*2;if(xp<300){alert(lang==='en'?'Earn 300 XP (complete 3 days) to unlock 120-minute Monk Mode!':'Набери 300 XP (выполни 3 дня), чтобы открыть 120-минутный режим Monk Mode!');return}timerModeIdx=2;clearInterval(timerInt);timerInt=null;sessionElapsed=0;timerSec=7200;$('#timerModeLabel').textContent='120 min Monk Mode';updTimer()};
 if(localStorage.getItem('nr_pro')==='1'){$('#statusBadge').textContent='PRO Active';renderApp();showScreen('#sApp')}
 </script>
 </body>
