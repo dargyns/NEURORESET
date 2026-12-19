@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#05070c;--card:linear-gradient(155deg,rgba(22,28,42,.86),rgba(10,13,20,.95));--line:rgba(255,255,255,.11);--muted:#8b96a8;--accent:#10b981;--accent-soft:rgba(16,185,129,.14);--blue:#38bdf8;--warn:#f59e0b;--danger:#f43f5e}
 *,*:before,*:after{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:radial-gradient(ellipse 85% 45% at 50% -10%,rgba(16,185,129,.16),transparent 65%),radial-gradient(circle at 85% 25%,rgba(56,189,248,.11),transparent 45%),#05070c;color:#f8fafc;font:15px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,'Segoe UI',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit;max-width:100%}
+button,input{font:inherit;max-width:100%}
 button{cursor:pointer;touch-action:manipulation}
 .wrap{width:min(1100px,calc(100% - 36px));margin:0 auto}
 .top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(5,7,12,.86);backdrop-filter:blur(18px)}
@@ -125,7 +125,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .roi-card{padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .roi-card strong{display:block;font-size:24px;margin-top:4px}
 .input-row{display:flex;gap:8px;margin-top:8px}
-.input-row input,.input-row select{flex:1;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:#080b12;color:#f8fafc;font-size:14px}
+.input-row input{flex:1;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:#080b12;color:#f8fafc;font-size:14px}
 .timer-display{font-size:56px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}
 .focus-lock-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,rgba(16,185,129,.12),#04060a 75%);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .focus-lock-overlay.open{display:flex;animation:fade .3s ease}
@@ -138,7 +138,7 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 .pb-card{padding:16px;border-radius:15px;background:rgba(255,255,255,.03);border:1px solid var(--line);cursor:pointer;transition:.18s}
 .pb-card:hover,.pb-card.active{border-color:var(--accent);background:var(--accent-soft)}
-.pb-detail{margin-top:14px;padding:18px;border-radius:15px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.28);font-size:14px}
+.pb-detail{margin-top:14px;padding:18px;border-radius:15px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.28);font-size:14px;line-height:1.65}
 .week-bars{display:flex;align-items:flex-end;gap:8px;height:95px;padding-top:12px}
 .w-bar{flex:1;height:100%;background:rgba(255,255,255,.04);border-radius:8px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .w-bar>i{display:block;width:100%;background:linear-gradient(180deg,var(--blue),rgba(56,189,248,.22));border-radius:8px;transition:.35s height}
@@ -184,30 +184,17 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
           <button class="btn secondary" id="scrollPreview" type="button" data-i18n="exploreBtn">Try Live Playground ↓</button>
         </div>
         <div class="proof-bar">
-          <div class="avatars">
-            <i style="background:#059669">AK</i>
-            <i style="background:#0284c7">MR</i>
-            <i style="background:#d97706">SL</i>
-            <i style="background:#e11d48">JD</i>
-          </div>
-          <div class="proof-txt">
-            <strong data-i18n="proofTop">4.9 ★ Rating · 1,420+ active resets this week</strong>
-            <span data-i18n="proofBot">Built for founders, creators &amp; deep workers</span>
-          </div>
+          <div class="avatars"><i style="background:#059669">AK</i><i style="background:#0284c7">MR</i><i style="background:#d97706">SL</i><i style="background:#e11d48">JD</i></div>
+          <div class="proof-txt"><strong data-i18n="proofTop">4.9 ★ Rating · 1,420+ active resets this week</strong><span data-i18n="proofBot">Built for founders, creators &amp; deep workers</span></div>
         </div>
       </div>
       <div class="mockup-3d">
-        <div class="mk-top">
-          <div class="mk-dots"><i></i><i></i><i></i></div>
-          <span id="mkHeader">NeuroReset OS · Neural Monitor</span>
-        </div>
+        <div class="mk-top"><div class="mk-dots"><i></i><i></i><i></i></div><span id="mkHeader">NeuroReset OS · Neural Monitor</span></div>
         <div class="load-meter">
           <div class="lm-head"><span id="lmLabel">Dopamine Overload</span><span id="lmVal" style="color:var(--danger)">84% Critical</span></div>
           <div class="lm-bar"><i id="lmFill"></i></div>
         </div>
-        <div class="orb-box">
-          <canvas id="orbCanvas" width="420" height="420"></canvas>
-        </div>
+        <div class="orb-box"><canvas id="orbCanvas" width="420" height="420"></canvas></div>
         <div class="mk-chips">
           <div class="mk-chip"><strong id="mc1t">47 / hr</strong><span id="mc1s">Tab switches</span></div>
           <div class="mk-chip"><strong id="mc2t">2.8 hrs</strong><span id="mc2s">Daily scroll</span></div>
@@ -219,41 +206,30 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
         </div>
       </div>
     </div>
-
     <div class="land-sec" id="previewSec">
       <div class="sec-head">
         <h2 data-i18n="prevTitle">Test the Workspace Before You Start</h2>
-        <p style="color:var(--muted);margin:0" data-i18n="prevSub">Try the Dopamine Swap menu, calculate your scrolling cost in dollars, or test a focus lock sprint right here.</p>
+        <p style="color:var(--muted);margin:0" data-i18n="prevSub">Try the Dopamine Swap menu, calculate your scrolling cost in dollars, or explore our Whoop-style Brain Recovery tracker.</p>
       </div>
       <div class="demo-tabs">
         <button class="d-tab active" data-dtab="0" type="button" data-i18n="dt0">1. Dopamine Swap Menu</button>
         <button class="d-tab" data-dtab="1" type="button" data-i18n="dt1">2. Life ROI Calculator ($)</button>
-        <button class="d-tab" data-dtab="2" type="button" data-i18n="dt2">3. Whoop Recovery &amp; Playbooks</button>
+        <button class="d-tab" data-dtab="2" type="button" data-i18n="dt2">3. Brain Recovery &amp; Playbooks</button>
       </div>
       <div class="demo-stage" id="demoStage"></div>
     </div>
-
     <div class="land-sec">
       <div class="sec-head">
         <h2 data-i18n="cmpTitle">Why Standard Habit Trackers Fail</h2>
         <p style="color:var(--muted);margin:0" data-i18n="cmpSub">Willpower collapses when your dopamine baseline is overstimulated.</p>
       </div>
       <div class="cmp-grid">
-        <div class="cmp-card">
-          <strong style="color:var(--muted)" data-i18n="cmpOldH">Generic To-Do &amp; Timer Apps</strong>
-          <div class="cmp-list" id="cmpOldList"></div>
-        </div>
-        <div class="cmp-card pro">
-          <strong style="color:var(--accent)" data-i18n="cmpNewH">NeuroReset Deep Work OS</strong>
-          <div class="cmp-list" id="cmpNewList"></div>
-        </div>
+        <div class="cmp-card"><strong style="color:var(--muted)" data-i18n="cmpOldH">Generic To-Do &amp; Timer Apps</strong><div class="cmp-list" id="cmpOldList"></div></div>
+        <div class="cmp-card pro"><strong style="color:var(--accent)" data-i18n="cmpNewH">NeuroReset Deep Work OS</strong><div class="cmp-list" id="cmpNewList"></div></div>
       </div>
     </div>
-
     <div class="land-sec">
-      <div class="sec-head">
-        <h2 data-i18n="faqTitle">Common Questions</h2>
-      </div>
+      <div class="sec-head"><h2 data-i18n="faqTitle">Common Questions</h2></div>
       <div class="faq-grid" id="faqGrid"></div>
     </div>
   </div>
@@ -338,9 +314,7 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
     <div class="grid2">
       <div class="card">
         <div class="card-label"><span data-i18n="timerEyebrow">Anti-Quit Focus Lock Engine</span><span id="timerModeLabel">45 min · Stake: 150 XP</span></div>
-        <div class="input-row">
-          <input id="sessionTaskInput" placeholder="What single task are you finishing right now?">
-        </div>
+        <div class="input-row"><input id="sessionTaskInput" placeholder="What single task are you finishing right now?"></div>
         <div class="timer-display" id="timerDisplay">45:00</div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
           <button class="btn emerald" id="timerStart" type="button" data-i18n="lockStartBtn">🔒 Enter Focus Corridor</button>
@@ -363,22 +337,10 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
       </div>
       <div class="card">
         <div class="card-label"><span data-i18n="ciEyebrow">Daily Morning &amp; Evening Neuro Check-In</span><span id="recBadge" style="color:var(--accent);font-weight:700">Recovery: 72%</span></div>
-        <div class="checkin-row">
-          <span data-i18n="ciClarity">Morning Mental Clarity (1–10):</span>
-          <input id="ciClarityIn" type="number" min="1" max="10" value="7" style="width:64px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#080b12;color:#fff">
-        </div>
-        <div class="checkin-row">
-          <span data-i18n="ciGoal">Main Target Done Today (Required to close day):</span>
-          <input id="ciGoalDone" type="checkbox" style="width:19px;height:19px;accent-color:var(--accent)">
-        </div>
-        <div class="checkin-row">
-          <span data-i18n="ciPhone">Evening: Zero phone in first 45 min?</span>
-          <input id="ciNoPhone" type="checkbox" style="width:19px;height:19px;accent-color:var(--accent)">
-        </div>
-        <div class="checkin-row">
-          <span data-i18n="ciScroll">Evening: Zero short-form scrolling (Reels/TikTok)?</span>
-          <input id="ciNoScroll" type="checkbox" style="width:19px;height:19px;accent-color:var(--accent)">
-        </div>
+        <div class="checkin-row"><span data-i18n="ciClarity">Morning Mental Clarity (1–10):</span><input id="ciClarityIn" type="number" min="1" max="10" value="7" style="width:64px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#080b12;color:#fff"></div>
+        <div class="checkin-row"><span data-i18n="ciGoal">Main Target Done Today (Required to close day):</span><input id="ciGoalDone" type="checkbox" style="width:19px;height:19px;accent-color:var(--accent)"></div>
+        <div class="checkin-row"><span data-i18n="ciPhone">Evening: Zero phone in first 45 min?</span><input id="ciNoPhone" type="checkbox" style="width:19px;height:19px;accent-color:var(--accent)"></div>
+        <div class="checkin-row"><span data-i18n="ciScroll">Evening: Zero short-form scrolling (Reels/TikTok)?</span><input id="ciNoScroll" type="checkbox" style="width:19px;height:19px;accent-color:var(--accent)"></div>
         <div style="margin-top:16px">
           <div class="card-label"><span data-i18n="heatEyebrow">7-Day Brain Recovery &amp; Focus Pulse</span><span id="weekTotal">0 pts</span></div>
           <div class="week-bars" id="weekBars"></div>
@@ -526,9 +488,9 @@ const defaultSwaps=[
 ['5-minute brisk walk without phone + stare at distant horizon','5 минут быстрой прогулки без телефона + взгляд вдаль в окно']
 ];
 const playbooks=[
-{en:['5-Min Flow Ignition','When you have zero energy to start','1. Close every tab except ONE workspace.\n2. Put your phone in another room.\n3. Tell yourself: "I only have to do 5 minutes."\n4. Enter the Focus Corridor and do the smallest first micro-step.'],ru:['Вход в поток за 5 минут','Когда вообще нет сил начать работу','1. Закрой все вкладки, кроме ОДНОЙ рабочей.\n2. Унеси телефон в другую комнату.\n3. Скажи себе: «Я сделаю всего 5 минут».\n4. Зайди в Коридор фокуса и сделай самый маленький первый шаг.']},
-{en:['Post-Scroll Pit Recovery','After getting stuck in Reels/TikTok','1. Do not beat yourself up — guilt triggers more scrolling.\n2. Drink a full glass of water and sit in total silence for 3 minutes (no audio, no screens).\n3. Use the Dopamine Swap menu to reset baseline stimulation before working.'],ru:['Выход из ямы TikTok/Reels','Если залип в ленту и потерял час','1. Не ругай себя — чувство вины вызывает новый срыв в дофамин.\n2. Выпей стакан воды и посиди 3 минуты в полной тишине без экрана и музыки.\n3. Нажми кнопку Замены дофамина, чтобы сбить перевозбуждение.']},
-{en:['4-Hour Launch Sprint','For shipping a project fast','1. Split 4 hours into three 75-minute Focus Corridor blocks with 15-minute screen-free breaks.\n2. Park every random idea in your notebook.\n3. Check "Main Target Done" in your Evening Check-In only after shipping.'],ru:['4-часовой спринт запуска','Для быстрого запуска проекта или заказа','1. Разбей 4 часа на три блока по 75 минут в Коридоре фокуса с перерывами по 15 мин без экрана.\n2. Все побочные идеи скидывай на листок.\n3. Ставь галочку «Главная цель выполнена» только после реального результата.']}
+{en:['5-Min Flow Ignition','When you have zero energy to start','1. Close every tab except ONE workspace.<br>2. Put your phone in another room.<br>3. Tell yourself: "I only have to do 5 minutes."<br>4. Enter the Focus Corridor and do the smallest first micro-step.'],ru:['Вход в поток за 5 минут','Когда вообще нет сил начать работу','1. Закрой все вкладки, кроме ОДНОЙ рабочей.<br>2. Унеси телефон в другую комнату.<br>3. Скажи себе: «Я сделаю всего 5 минут».<br>4. Зайди в Коридор фокуса и сделай самый маленький первый шаг.']},
+{en:['Post-Scroll Pit Recovery','After getting stuck in Reels/TikTok','1. Do not beat yourself up — guilt triggers more scrolling.<br>2. Drink a full glass of water and sit in total silence for 3 minutes (no audio, no screens).<br>3. Use the Dopamine Swap menu to reset baseline stimulation before working.'],ru:['Выход из ямы TikTok/Reels','Если залип в ленту и потерял час','1. Не ругай себя — чувство вины вызывает новый срыв в дофамин.<br>2. Выпей стакан воды и посиди 3 минуты в полной тишине без экрана и музыки.<br>3. Нажми кнопку Замены дофамина, чтобы сбить перевозбуждение.']},
+{en:['4-Hour Launch Sprint','For shipping a project fast','1. Split 4 hours into three 75-minute Focus Corridor blocks with 15-minute screen-free breaks.<br>2. Park every random idea in your notebook.<br>3. Check "Main Target Done" in your Evening Check-In only after shipping.'],ru:['4-часовой спринт запуска','Для быстрого запуска проекта или заказа','1. Разбей 4 часа на три блока по 75 минут в Коридоре фокуса с перерывами по 15 мин без экрана.<br>2. Все побочные идеи скидывай на листок.<br>3. Ставь галочку «Главная цель выполнена» только после реального результата.']}
 ];
 const landData={
 en:{
@@ -712,7 +674,7 @@ function renderApp(){
   let wb=$('#weekBars');wb.innerHTML='';weekMins.forEach((val,i)=>{let h=val>0?Math.max(18,Math.round((val/wMax)*100)):8,col=document.createElement('div');col.className='w-bar';col.innerHTML='<i style="height:'+h+'%"></i><span>'+wDays[i]+'</span>';wb.appendChild(col)});
   let pbg=$('#pbGrid');pbg.innerHTML='';
   playbooks.forEach((p,idx)=>{let item=p[lang],c=document.createElement('div');c.className='pb-card'+(pbIdx===idx?' active':'');c.innerHTML='<strong style="display:block;font-size:14px;margin-bottom:4px">'+item[0]+'</strong><span style="font-size:12px;color:var(--muted)">'+item[1]+'</span>';c.onclick=()=>{pbIdx=idx;renderApp()};pbg.appendChild(c)});
-  $('#pbDetail').innerHTML='<strong style="display:block;margin-bottom:6px">'+playbooks[pbIdx][lang][0]+'</strong><div style="white-space:pre-line;color:#e2e8f0">'+playbooks[pbIdx][lang][2]+'</div>';
+  $('#pbDetail').innerHTML='<strong style="display:block;margin-bottom:6px">'+playbooks[pbIdx][lang][0]+'</strong><div style="color:#e2e8f0">'+playbooks[pbIdx][lang][2]+'</div>';
   let grid=$('#daysGrid');grid.innerHTML='';
   for(let i=1;i<=28;i++){let b=document.createElement('button');b.type='button';b.className='day-btn'+(doneDays.includes(i)?' done':'')+(selDay===i?' selected':'');b.textContent=(lang==='en'?'Day ':'День ')+i;b.onclick=()=>{selDay=i;renderApp()};grid.appendChild(b)}
   $('#progressText').textContent=doneDays.length+' / 28 '+(lang==='en'?'days':'дней');
