@@ -607,7 +607,7 @@ function renderResult(){
   let lostHrs=Math.round(score*13.5),lostUsd=lostHrs*35;
   if(tier==='high'){
     badge.textContent=lang==='en'?'High Dopamine Overload':'Высокая дофаминовая перегрузка';
-    $('#overloadDesc').textContent=lang==='en'?'Your reward system is heavily overstimulated by rapid context-switching. Without a structured reset, deep focus drops by up to 60%.':'Твоя система вознаграждения сильно перегружена быстрым переключением внимания. Без системной перезагрузки глубокий фокус падает на 60%.';
+    $('#overloadDesc').textContent=lang==='en'?'Your reward system is heavily overstimulated by rapid context switching. Without a structured reset, deep focus drops by up to 60%.':'Твоя система вознаграждения сильно перегружена быстрым переключением внимания. Без системной перезагрузки глубокий фокус падает на 60%.';
     $('#pwEyebrow').textContent=lang==='en'?'Urgent Cycle #1 Reset Protocol Ready':'Срочный протокол Цикла №1 готов';
     $('#pwSub').textContent=lang==='en'?'Eliminate dopamine loops and rebuild 4-hour daily Deep Work stamina in 28-day cycles.':'Убери дофаминовые петли и верни способность работать по 4 часа в глубоком фокусе.';
   }else if(tier==='mid'){
