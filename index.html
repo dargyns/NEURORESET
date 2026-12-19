@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NeuroReset — Cognitive Focus & Deep Work OS</title>
 <style>
-:root{color-scheme:dark;--bg:#05070c;--card:linear-gradient(155deg,rgba(22,28,42,.85),rgba(10,13,20,.94));--line:rgba(255,255,255,.11);--muted:#8b96a8;--accent:#10b981;--accent-soft:rgba(16,185,129,.14);--blue:#38bdf8;--warn:#f59e0b;--danger:#f43f5e}
+:root{color-scheme:dark;--bg:#05070c;--card:linear-gradient(155deg,rgba(22,28,42,.86),rgba(10,13,20,.95));--line:rgba(255,255,255,.11);--muted:#8b96a8;--accent:#10b981;--accent-soft:rgba(16,185,129,.14);--blue:#38bdf8;--warn:#f59e0b;--danger:#f43f5e}
 *,*:before,*:after{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:radial-gradient(ellipse 85% 45% at 50% -10%,rgba(16,185,129,.16),transparent 65%),radial-gradient(circle at 85% 25%,rgba(56,189,248,.11),transparent 45%),#05070c;color:#f8fafc;font:15px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,'Segoe UI',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;max-width:100%}
@@ -22,25 +22,34 @@ button{cursor:pointer;touch-action:manipulation}
 .screen.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:12px;font-weight:600;background:var(--accent-soft);border:1px solid rgba(16,185,129,.28);padding:6px 14px;border-radius:99px;margin-bottom:16px}
-h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px}
+h1{font-size:clamp(31px,4.3vw,50px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px}
 h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 26px}
-.split-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;margin-top:8px}
+.split-hero{display:grid;grid-template-columns:1.06fr .94fr;gap:32px;align-items:center;margin-top:6px}
 .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hero-note{font-size:12px;color:var(--muted);margin-top:12px;display:flex;gap:16px;flex-wrap:wrap}
-.mockup-3d{position:relative;background:linear-gradient(155deg,rgba(24,31,48,.92),rgba(10,13,21,.97));border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 50px rgba(16,185,129,.12),inset 0 1px 0 rgba(255,255,255,.22);transform:perspective(1100px) rotateY(-6deg) rotateX(3deg);transition:.35s transform}
+.proof-bar{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.avatars{display:flex;align-items:center}
+.avatars i{width:28px;height:28px;border-radius:50%;border:2px solid #05070c;margin-left:-8px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}
+.avatars i:first-child{margin-left:0}
+.proof-txt{font-size:12px;color:var(--muted);line-height:1.35}
+.proof-txt strong{color:#f8fafc;display:block}
+.mockup-3d{position:relative;background:linear-gradient(155deg,rgba(24,31,48,.94),rgba(10,13,21,.98));border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 50px rgba(16,185,129,.12),inset 0 1px 0 rgba(255,255,255,.22);transform:perspective(1100px) rotateY(-5deg) rotateX(2deg);transition:.35s transform}
 .mockup-3d:hover{transform:perspective(1100px) rotateY(-1deg) rotateX(1deg)}
 .mk-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .mk-dots{display:flex;gap:6px}
 .mk-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
-.orb-box{position:relative;height:230px;display:flex;align-items:center;justify-content:center;margin:8px 0}
-#orbCanvas{width:230px;height:230px;display:block}
-.mk-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.mk-chip{padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:11px;text-align:center}
+.load-meter{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.lm-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px}
+.lm-bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.lm-bar>i{display:block;height:100%;width:84%;background:var(--danger);border-radius:99px;transition:.4s width,.4s background}
+.orb-box{position:relative;height:210px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+#orbCanvas{width:210px;height:210px;display:block}
+.mk-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mk-chip{padding:9px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:11px;text-align:center}
 .mk-chip strong{display:block;font-size:13px;color:#fff;margin-bottom:2px}
-.state-switch{display:flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:12px;gap:4px}
+.state-switch{display:flex;background:rgba(0,0,0,.38);border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:12px;gap:4px}
 .sw-btn{flex:1;border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:99px;font-size:12px;font-weight:600;transition:.2s}
-.sw-btn.active{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.4)}
+.sw-btn.active{background:rgba(244,63,94,.22);color:#fda4af;border:1px solid rgba(244,63,94,.4)}
 .sw-btn.active.clean{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(16,185,129,.4)}
 .land-sec{margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}
 .sec-head{text-align:center;max-width:620px;margin:0 auto 28px}
@@ -53,10 +62,11 @@ h1 em{font-style:normal;background:linear-gradient(135deg,#ffffff,#34d399);-webk
 .cmp-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .cmp-card.pro{border-color:rgba(16,185,129,.4);background:linear-gradient(155deg,rgba(16,185,129,.09),rgba(11,14,22,.95))}
 .cmp-list{display:grid;gap:10px;margin-top:14px;font-size:14px}
-.faq-grid{display:grid;gap:12px;max-width:760px;margin:0 auto}
-.faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.faq-item strong{display:block;font-size:15px;margin-bottom:6px;color:#fff}
-.faq-item p{margin:0;font-size:14px;color:var(--muted)}
+.faq-grid{display:grid;gap:10px;max-width:760px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:17px 20px;color:#fff;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-a{display:none;padding:0 20px 17px;font-size:14px;color:var(--muted);margin:0}
+.faq-item.open .faq-a{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:linear-gradient(180deg,#ffffff,#dce3ec);color:#05070c;padding:15px 28px;font-weight:700;font-size:14px;box-shadow:0 4px 0 #8c98a9,0 14px 30px rgba(255,255,255,.14);transition:.16s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #8c98a9}
@@ -163,26 +173,37 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
   <div class="screen active" id="sLanding">
     <div class="split-hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">Cognitive Focus &amp; Deep Work System</div>
-        <h1 data-i18n="heroTitle">Reclaim Your Deep Focus and <em>Reset Your Brain in 28-Day Cycles</em></h1>
-        <p class="sub" data-i18n="heroSub">Take the 60-second neuro-focus diagnostic to measure your dopamine baseline, calculate hidden attention losses, and unlock your personal Deep Work Operating System.</p>
+        <div class="eyebrow" data-i18n="eyebrow">28-Day Dopamine &amp; Focus System</div>
+        <h1 data-i18n="heroTitle">You Open Your Phone for 1 Minute and <em>Lose 2 Hours of Your Life</em></h1>
+        <p class="sub" data-i18n="heroSub">Take the 60-second neuro-focus diagnostic to measure your dopamine overload, calculate hidden annual time losses, and reset your brain in 28-day cycles.</p>
         <div class="hero-actions">
           <button class="btn emerald" id="startQuiz" type="button" data-i18n="startBtn">Start 60-Second Diagnostic →</button>
-          <button class="btn secondary" id="scrollPreview" type="button" data-i18n="exploreBtn">Explore Workspace ↓</button>
+          <button class="btn secondary" id="scrollPreview" type="button" data-i18n="exploreBtn">Try Live Playground ↓</button>
         </div>
-        <div class="hero-note">
-          <span data-i18n="hn1">✓ 60-second diagnostic</span>
-          <span data-i18n="hn2">✓ Instant web workspace</span>
-          <span data-i18n="hn3">✓ No subscriptions</span>
+        <div class="proof-bar">
+          <div class="avatars">
+            <i style="background:#059669">AK</i>
+            <i style="background:#0284c7">MR</i>
+            <i style="background:#d97706">SL</i>
+            <i style="background:#e11d48">JD</i>
+          </div>
+          <div class="proof-txt">
+            <strong data-i18n="proofTop">4.9 ★ Rating · 1,420+ active resets this week</strong>
+            <span data-i18n="proofBot">Built for founders, creators &amp; deep workers</span>
+          </div>
         </div>
       </div>
       <div class="mockup-3d">
         <div class="mk-top">
           <div class="mk-dots"><i></i><i></i><i></i></div>
-          <span id="mkHeader">NeuroReset OS · Live Neural State</span>
+          <span id="mkHeader">NeuroReset OS · Neural Monitor</span>
+        </div>
+        <div class="load-meter">
+          <div class="lm-head"><span id="lmLabel">Dopamine Overload</span><span id="lmVal" style="color:var(--danger)">84% Critical</span></div>
+          <div class="lm-bar"><i id="lmFill"></i></div>
         </div>
         <div class="orb-box">
-          <canvas id="orbCanvas" width="460" height="460"></canvas>
+          <canvas id="orbCanvas" width="420" height="420"></canvas>
         </div>
         <div class="mk-chips">
           <div class="mk-chip"><strong id="mc1t">47 / hr</strong><span id="mc1s">Tab switches</span></div>
@@ -198,12 +219,12 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
 
     <div class="land-sec" id="previewSec">
       <div class="sec-head">
-        <h2 data-i18n="prevTitle">Inside Your Deep Work Operating System</h2>
-        <p style="color:var(--muted);margin:0" data-i18n="prevSub">Click through the interactive workspace modules you unlock after your diagnostic.</p>
+        <h2 data-i18n="prevTitle">Test the Workspace Before You Start</h2>
+        <p style="color:var(--muted);margin:0" data-i18n="prevSub">Switch tabs below and try parking a distraction or launching a demo focus sprint right here.</p>
       </div>
       <div class="demo-tabs">
-        <button class="d-tab active" data-dtab="0" type="button" data-i18n="dt0">1. Task-Linked Focus Engine</button>
-        <button class="d-tab" data-dtab="1" type="button" data-i18n="dt1">2. Distraction Dump</button>
+        <button class="d-tab active" data-dtab="0" type="button" data-i18n="dt0">1. Distraction Dump (Try it)</button>
+        <button class="d-tab" data-dtab="1" type="button" data-i18n="dt1">2. Task-Linked Timer</button>
         <button class="d-tab" data-dtab="2" type="button" data-i18n="dt2">3. Endless XP &amp; Cycles</button>
       </div>
       <div class="demo-stage" id="demoStage"></div>
@@ -378,48 +399,48 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
 </div>
 <script>
 const $=s=>document.querySelector(s);
-let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,timerModeIdx=0,selDay=1,sessionElapsed=0,orbFocus=false,demoTab=0;
+let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,timerModeIdx=0,selDay=1,sessionElapsed=0,orbFocus=false,demoTab=0,demoDumps=['Check Telegram messages','Look up flight prices'],demoSec=300,demoInt=null;
 (function initOrb(){
   const c=$('#orbCanvas');if(!c)return;
-  const ctx=c.getContext('2d'),pts=[],rings=[{r:170,tilt:.52,col:'rgba(16,185,129,.42)'},{r:145,tilt:-.72,col:'rgba(56,189,248,.36)'},{r:120,tilt:.18,col:'rgba(255,255,255,.2)'}];
+  const ctx=c.getContext('2d'),pts=[],rings=[{r:155,tilt:.52,col:'rgba(16,185,129,.42)'},{r:132,tilt:-.72,col:'rgba(56,189,248,.36)'},{r:108,tilt:.18,col:'rgba(255,255,255,.2)'}];
   let mx=0,my=0,ang=0;
   for(let i=0;i<90;i++){
     let phi=Math.acos(-1+(2*i)/90),theta=Math.sqrt(90*Math.PI)*phi;
-    pts.push({x:118*Math.cos(theta)*Math.sin(phi),y:118*Math.sin(theta)*Math.sin(phi),z:118*Math.cos(phi),ph:i*.4});
+    pts.push({x:108*Math.cos(theta)*Math.sin(phi),y:108*Math.sin(theta)*Math.sin(phi),z:108*Math.cos(phi),ph:i*.4});
   }
   window.addEventListener('pointermove',e=>{let rect=c.getBoundingClientRect();mx=((e.clientX-rect.left)/rect.width-.5)*1.4;my=((e.clientY-rect.top)/rect.height-.5)*1.4});
   function draw(){
-    ctx.clearRect(0,0,460,460);ang+=orbFocus?.008:.02;
+    ctx.clearRect(0,0,420,420);ang+=orbFocus?.008:.02;
     let rx=ang*.7+my,ry=ang+mx;
-    let grd=ctx.createRadialGradient(230,230,10,230,230,185);
+    let grd=ctx.createRadialGradient(210,210,10,210,210,170);
     if(orbFocus){grd.addColorStop(0,'rgba(16,185,129,.38)');grd.addColorStop(.55,'rgba(56,189,248,.12)');}
     else{grd.addColorStop(0,'rgba(244,63,94,.34)');grd.addColorStop(.55,'rgba(245,158,11,.11)');}
     grd.addColorStop(1,'transparent');
-    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(230,230,185,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(210,210,170,0,Math.PI*2);ctx.fill();
     rings.forEach((rg,idx)=>{
-      ctx.save();ctx.translate(230,230);ctx.rotate(rg.tilt+Math.sin(ang+idx)*.16);
+      ctx.save();ctx.translate(210,210);ctx.rotate(rg.tilt+Math.sin(ang+idx)*.16);
       ctx.strokeStyle=orbFocus?rg.col:'rgba(244,63,94,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,rg.r,rg.r*.34,0,0,Math.PI*2);ctx.stroke();ctx.restore();
     });
     let proj=[];
     pts.forEach(p=>{
-      let jit=orbFocus?0:Math.sin(ang*5+p.ph)*9;
+      let jit=orbFocus?0:Math.sin(ang*5+p.ph)*8;
       let px0=p.x+jit,py0=p.y-jit,pz0=p.z+jit;
       let y1=py0*Math.cos(rx)-pz0*Math.sin(rx),z1=py0*Math.sin(rx)+pz0*Math.cos(rx);
       let x2=px0*Math.cos(ry)+z1*Math.sin(ry),z2=-px0*Math.sin(ry)+z1*Math.cos(ry);
-      let sc=340/(340+z2),sx=230+x2*sc,sy=230+y1*sc;
+      let sc=320/(320+z2),sx=210+x2*sc,sy=210+y1*sc;
       proj.push({x:sx,y:sy,z:z2,sc:sc});
     });
     ctx.lineWidth=1;
     for(let i=0;i<proj.length;i+=2){
       for(let j=i+1;j<proj.length;j+=5){
         let dx=proj[i].x-proj[j].x,dy=proj[i].y-proj[j].y,d=dx*dx+dy*dy;
-        if(d<3200){ctx.strokeStyle=orbFocus?'rgba(52,211,153,.22)':'rgba(251,113,133,.2)';ctx.beginPath();ctx.moveTo(proj[i].x,proj[i].y);ctx.lineTo(proj[j].x,proj[j].y);ctx.stroke();}
+        if(d<2800){ctx.strokeStyle=orbFocus?'rgba(52,211,153,.22)':'rgba(251,113,133,.2)';ctx.beginPath();ctx.moveTo(proj[i].x,proj[i].y);ctx.lineTo(proj[j].x,proj[j].y);ctx.stroke();}
       }
     }
     proj.forEach(p=>{
-      let al=Math.max(.28,Math.min(1,(p.z+140)/240));
+      let al=Math.max(.28,Math.min(1,(p.z+130)/220));
       ctx.fillStyle=orbFocus?(p.z<0?'rgba(52,211,153,'+al+')':'rgba(56,189,248,'+(al*.9)+')'):(p.z<0?'rgba(244,63,94,'+al+')':'rgba(251,191,36,'+(al*.9)+')');
-      ctx.beginPath();ctx.arc(p.x,p.y,3.1*p.sc,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,3*p.sc,0,Math.PI*2);ctx.fill();
     });
     requestAnimationFrame(draw);
   }
@@ -428,13 +449,13 @@ let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,timerModeId
 const i18n={
 en:{
 swChaos:'⚡ Overstimulated (Now)',swFocus:'✦ Deep Focus (Day 28)',
-eyebrow:'Cognitive Focus & Deep Work System',
-heroTitle:'Reclaim Your Deep Focus and <em>Reset Your Brain in 28-Day Cycles</em>',
-heroSub:'Take the 60-second neuro-focus diagnostic to measure your dopamine baseline, calculate hidden attention losses, and unlock your personal Deep Work Operating System.',
-startBtn:'Start 60-Second Diagnostic →',exploreBtn:'Explore Workspace ↓',
-hn1:'✓ 60-second diagnostic',hn2:'✓ Instant web workspace',hn3:'✓ No subscriptions',
-prevTitle:'Inside Your Deep Work Operating System',prevSub:'Click through the interactive workspace modules you unlock after your diagnostic.',
-dt0:'1. Task-Linked Focus Engine',dt1:'2. Distraction Dump',dt2:'3. Endless XP & Cycles',
+eyebrow:'28-Day Dopamine & Focus System',
+heroTitle:'You Open Your Phone for 1 Minute and <em>Lose 2 Hours of Your Life</em>',
+heroSub:'Take the 60-second neuro-focus diagnostic to measure your dopamine overload, calculate hidden annual time losses, and reset your brain in 28-day cycles.',
+startBtn:'Start 60-Second Diagnostic →',exploreBtn:'Try Live Playground ↓',
+proofTop:'4.9 ★ Rating · 1,420+ active resets this week',proofBot:'Built for founders, creators & deep workers',
+prevTitle:'Test the Workspace Before You Start',prevSub:'Switch tabs below and try parking a distraction or launching a demo focus sprint right here.',
+dt0:'1. Distraction Dump (Try it)',dt1:'2. Task-Linked Timer',dt2:'3. Endless XP & Cycles',
 cmpTitle:'Why Standard Habit Trackers Fail',cmpSub:'Willpower collapses when your dopamine baseline is overstimulated.',
 cmpOldH:'Generic To-Do & Timer Apps',cmpNewH:'NeuroReset Deep Work OS',faqTitle:'Common Questions',
 calcTitle:'Analyzing your dopamine baseline...',calcSub:'Building your personalized Deep Work OS profile',
@@ -453,13 +474,13 @@ pModalTitle:'3-Minute Brain Reset',pModalSub:'Follow the circle: 4s inhale · 4s
 },
 ru:{
 swChaos:'⚡ Перегрузка (Сейчас)',swFocus:'✦ Глубокий фокус (День 28)',
-eyebrow:'Система когнитивного фокуса и Deep Work',
-heroTitle:'Верни глубокий фокус и <em>перезагрузи мозг за 28-дневные циклы</em>',
-heroSub:'Пройди 60-секундную нейро-диагностику, узнай свой реальный индекс перегрузки, посчитай скрытые потери времени и открой персональную систему Deep Work OS.',
-startBtn:'Начать диагностику (60 сек) →',exploreBtn:'Посмотреть кабинет ↓',
-hn1:'✓ Диагностика за 60 сек',hn2:'✓ Мгновенный доступ в браузере',hn3:'✓ Без скрытых подписок',
-prevTitle:'Что внутри твоей системы Deep Work OS',prevSub:'Покликай модули рабочего пространства, которые откроются после диагностики.',
-dt0:'1. Таймер под задачу',dt1:'2. Парковка мыслей',dt2:'3. Бесконечные циклы и XP',
+eyebrow:'28-дневный протокол фокуса и дофамин-детокса',
+heroTitle:'Ты открываешь телефон на 1 минуту и <em>теряешь 2 часа своей жизни</em>',
+heroSub:'Пройди 60-секундную нейро-диагностику, узнай реальный индекс перегрузки, посчитай годовые потери времени и перезагрузи мозг за 28-дневные циклы.',
+startBtn:'Начать диагностику (60 сек) →',exploreBtn:'Попробовать демо ↓',
+proofTop:'Рейтинг 4.9 ★ · 1 420+ активных перезагрузок за неделю',proofBot:'Создано для предпринимателей, креаторов и глубокой работы',
+prevTitle:'Попробуй кабинет прямо сейчас',prevSub:'Переключай вкладки ниже: запаркуй отвлекающую мысль или запусти демо-спринт фокуса.',
+dt0:'1. Парковка мыслей (Тест)',dt1:'2. Таймер под задачу',dt2:'3. Бесконечные циклы и XP',
 cmpTitle:'Почему обычные трекеры привычек не работают',cmpSub:'Сила воли ломается, когда твоя дофаминовая система перегружена.',
 cmpOldH:'Обычные таймеры и списки дел',cmpNewH:'NeuroReset Deep Work OS',faqTitle:'Частые вопросы',
 calcTitle:'Анализируем твой базовый уровень дофамина...',calcSub:'Собираем персональный профиль Deep Work OS',
@@ -479,11 +500,6 @@ pModalTitle:'3-минутный сброс ступора',pModalSub:'Дыши �
 };
 const landData={
 en:{
-demos:[
-['Task-Linked Deep Work Timer','Before starting a 45 or 90-minute sprint, lock in ONE specific outcome. Every finished session logs into your permanent output history and boosts your weekly pulse.','Active Task: Launch Landing Page · 45:00 Sprint → +45 min logged'],
-['Zero-Friction Distraction Dump','Mid-session urges to check messages or Google random ideas destroy deep focus. Park stray thoughts in 2 seconds inside the workspace without ever opening your phone.','Parked: "Reply to client after sprint" · Focus streak preserved'],
-['Endless Cycles & XP Unlocks','Day 28 is never a dead end. Complete Cycle #1 (Baseline Reset) to unlock Cycle #2 (Deep Output Sprint) and earn XP that unlocks the 120-minute Monk Mode timer.','Cycle #1 Complete (+500 XP) → Level 2 Unlocked: 120m Monk Timer']
-],
 old:['✕ Empty countdown timers with zero context or accountability','✕ Static checklists that feel like boring chores','✕ Ends after 21 or 30 days with no long-term progression','✕ No emergency protocol when brain fog or urges hit'],
 next:['✓ Every sprint is tied to a real deliverable & logged','✓ Interactive 28-day neuro-rewiring missions','✓ Endless progression cycles from Reset to Monk Mode','✓ Built-in 3-minute breathing reset to kill urge loops'],
 faqs:[
@@ -493,13 +509,8 @@ faqs:[
 ]
 },
 ru:{
-demos:[
-['Таймер с привязкой к конкретной задаче','Перед запуском спринта на 45 или 90 минут ты фиксируешь ОДНУ задачу. После завершения она попадает в журнал сессий и поднимает твой недельный пульс продуктивности.','Активная задача: Собрать лендинг · Спринт 45:00 → +45 мин в лог'],
-['Мгновенная парковка отвлекающих мыслей','Главная причина срывов во время работы — внезапное желание «на секунду заглянуть в телефон». Скидывай случайные мысли за 2 секунды прямо в кабинете, не прерывая работу.','Запарковано: «Ответить клиенту после спринта» · Фокус сохранён'],
-['Бесконечные циклы и награды за XP','28-й день — это не тупик. Закрой Цикл №1 (Базовый детокс), получи поздравление на весь экран и перейди на Цикл №2, открывая за XP режим Monk Mode на 120 минут.','Цикл №1 пройден (+500 XP) → Открыт Level 2: Таймер Monk Mode 120 мин']
-],
 old:['✕ Пустые таймеры без привязки к реальной задаче','✕ Скучные списки галочек, которые бросают через 3 дня','✕ Тупик после 28 дней без дальнейшего роста','✕ Нет инструмента быстрого выхода из ступора и тяги в телефон'],
-next:['✓ Каждый спринт привязан к конкретной задаче и пишется в лог','✓ Пошаговые миссии перепрошивки дофамина на каждый день','✓ Бесконечные циклы роста от Детокса до Monk Mode','✓ Встроенный 3-минутный дыхательный сброс при срыве'] ,
+next:['✓ Каждый спринт привязан к конкретной задаче и пишется в лог','✓ Пошаговые миссии перепрошивки дофамина на каждый день','✓ Бесконечные циклы роста от Детокса до Monk Mode','✓ Встроенный 3-минутный дыхательный сброс при срыве'],
 faqs:[
 ['Сколько времени нужно уделять системе в день?','15 минут на ежедневную миссию детокса и хотя бы один 45-минутный спринт глубокой работы над твоей главной задачей.'],
 ['Что будет, когда я пройду все 28 дней?','Откроется полноэкранный экран победы (+500 XP) и перевод на более сложный Цикл №2 (Спринт высокой отдачи), а затем в Режим монаха.'],
@@ -528,11 +539,21 @@ const missions=[
 const cycleNames=[['Baseline Reset','Базовый детокс'],['Deep Output Sprint (Hard)','Спринт высокой отдачи (Усложнённый)'],['Monk Mode Protocol (Pro)','Режим монаха (Профи)'],['Mastery & Scale','Мастерство и масштаб']];
 const ranks=['Dopamine Novice','Focus Builder','Distraction Filter','Deep Work Sprinter','Flow Architect','Neuro Master'];
 function renderLandingExtras(){
-  let d=landData[lang],dm=d.demos[demoTab];
-  $('#demoStage').innerHTML='<strong style="font-size:19px;display:block;margin-bottom:8px">'+dm[0]+'</strong><p style="color:var(--muted);margin:0 0 14px;font-size:14px">'+dm[1]+'</p><div style="padding:11px 14px;border-radius:11px;background:var(--accent-soft);border:1px solid rgba(16,185,129,.3);color:var(--accent);font-size:13px;font-weight:600">'+dm[2]+'</div>';
+  let d=landData[lang],st=$('#demoStage');
+  if(demoTab===0){
+    st.innerHTML='<strong style="font-size:18px;display:block;margin-bottom:6px">'+(lang==='en'?'Try Parking a Stray Thought Right Now':'Попробуй запарковать отвлекающую мысль прямо сейчас')+'</strong><p style="color:var(--muted);margin:0 0 12px;font-size:14px">'+(lang==='en'?'Type any random urge below and hit Park — see how fast you clear your head without opening your phone.':'Напиши любую случайную мысль ниже и нажми Запарковать — посмотри, как быстро очищается голова без телефона.')+'</p><div class="input-row"><input id="demoDumpIn" placeholder="'+(lang==='en'?'e.g. Reply to Alex later...':'Например: Ответить клиенту после спринта...')+'"><button class="btn emerald" id="demoDumpBtn" type="button" style="padding:11px 20px">'+(lang==='en'?'Park Thought':'Запарковать')+'</button></div><div class="dump-list" style="margin-top:12px">'+demoDumps.map(x=>'<div class="dump-item"><span>✓ '+x+'</span><span style="color:var(--accent);font-size:11px">Parked</span></div>').join('')+'</div>';
+    $('#demoDumpBtn').onclick=()=>{let v=$('#demoDumpIn').value.trim();if(!v)return;demoDumps.unshift(v);renderLandingExtras()};
+  }else if(demoTab===1){
+    let m=String(Math.floor(demoSec/60)).padStart(2,'0'),s=String(demoSec%60).padStart(2,'0');
+    st.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px"><div><strong style="font-size:18px;display:block;margin-bottom:6px">'+(lang==='en'?'Live Focus Sprint Preview':'Живой демо-таймер глубокой работы')+'</strong><p style="color:var(--muted);margin:0;font-size:14px">'+(lang==='en'?'Test the distraction-free countdown engine built into your workspace.':'Нажми Старт, чтобы протестировать встроенный движок фокуса.')+'</p></div><div style="display:flex;align-items:center;gap:14px"><strong style="font-size:34px;font-variant-numeric:tabular-nums" id="demoClock">'+m+':'+s+'</strong><button class="btn emerald" id="demoRunBtn" type="button" style="padding:11px 20px">'+(demoInt?(lang==='en'?'Pause':'Пауза'):(lang==='en'?'Start Demo':'Старт демо'))+'</button></div></div>';
+    $('#demoRunBtn').onclick=()=>{if(demoInt){clearInterval(demoInt);demoInt=null;renderLandingExtras()}else{demoInt=setInterval(()=>{if(demoSec>0)demoSec--;let c=$('#demoClock');if(c)c.textContent=String(Math.floor(demoSec/60)).padStart(2,'0')+':'+String(demoSec%60).padStart(2,'0')},1000);renderLandingExtras()}};
+  }else{
+    st.innerHTML='<strong style="font-size:18px;display:block;margin-bottom:6px">'+(lang==='en'?'Endless 28-Day Cycles & XP Unlocks':'Бесконечные циклы по 28 дней и награды за XP')+'</strong><p style="color:var(--muted);margin:0 0 12px;font-size:14px">'+(lang==='en'?'Every completed day gives +100 XP. Hit 300 XP to unlock the 120-minute Monk Mode timer and advance through Cycle #1 → #2 → #3.':'Каждый закрытый день даёт +100 XP. Набери 300 XP, чтобы открыть таймер Monk Mode на 120 минут и расти от Цикла №1 к Циклу №3.')+'</p><div style="padding:11px 14px;border-radius:11px;background:var(--accent-soft);border:1px solid rgba(16,185,129,.3);color:var(--accent);font-size:13px;font-weight:600">'+(lang==='en'?'Cycle #1 Complete (+500 XP) → Level 2 Unlocked: 120m Monk Timer':'Цикл №1 пройден (+500 XP) → Открыт Level 2: Таймер Monk Mode 120 мин')+'</div>';
+  }
   $('#cmpOldList').innerHTML=d.old.map(x=>'<div>'+x+'</div>').join('');
   $('#cmpNewList').innerHTML=d.next.map(x=>'<div>'+x+'</div>').join('');
-  $('#faqGrid').innerHTML=d.faqs.map(f=>'<div class="faq-item"><strong>'+f[0]+'</strong><p>'+f[1]+'</p></div>').join('');
+  $('#faqGrid').innerHTML=d.faqs.map((f,i)=>'<div class="faq-item'+(i===0?' open':'')+'"><button class="faq-q" type="button"><span>'+f[0]+'</span><span>+</span></button><p class="faq-a">'+f[1]+'</p></div>').join('');
+  document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>q.parentElement.classList.toggle('open'));
 }
 document.querySelectorAll('.d-tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.d-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');demoTab=Number(b.dataset.dtab);renderLandingExtras()});
 $('#scrollPreview').onclick=()=>$('#previewSec').scrollIntoView({behavior:'smooth'});
@@ -540,6 +561,11 @@ function setHeroState(focus){
   orbFocus=focus;
   $('#swChaos').className='sw-btn'+(focus?'':' active');
   $('#swFocus').className='sw-btn'+(focus?' active clean':'');
+  $('#lmLabel').textContent=lang==='en'?(focus?'Dopamine Baseline':'Dopamine Overload'):(focus?'Базовый дофамин':'Дофаминовая перегрузка');
+  $('#lmVal').textContent=focus?(lang==='en'?'14% Optimal':'14% Оптимально'):(lang==='en'?'84% Critical':'84% Критично');
+  $('#lmVal').style.color=focus?'var(--accent)':'var(--danger)';
+  $('#lmFill').style.width=focus?'14%':'84%';
+  $('#lmFill').style.background=focus?'var(--accent)':'var(--danger)';
   const vals=focus
     ?(lang==='en'?[['4.0 hrs','Deep Work / day'],['0 loops','Zero urge scroll'],['+1,140h','Reclaimed / yr']]:[['4.0 ч.','Глубокий фокус'],['0 срывов','Чистое внимание'],['+1 140 ч.','Возвращено в год']])
     :(lang==='en'?[['47 / hr','Tab switches'],['2.8 hrs','Daily scroll'],['High','Brain fog']]:[['47 / ч','Прыжки вкладок'],['2.8 ч.','Скроллинг в день'],['Высокий','Туман в голове']]);
